@@ -32,18 +32,24 @@ public class LookupResultAdapter extends RecyclerView.Adapter<LookupResultAdapte
     private final DataSetObserver observer = new DataSetObserver() {
         @Override
         public void onChanged() {
-            ThreadUtils.postOnMainThread(() -> {
-                // Snapshot: the live list is mutated on worker threads, RecyclerView must
-                // only see changes together with notifyDataSetChanged().
-                list = new ArrayList<>(lookupResult.getList());
-                notifyDataSetChanged();
-            });
+            ThreadUtils.postOnMainThread(() -> refresh());
         }
     };
 
     public LookupResultAdapter(@NonNull LookupResult lookupResult) {
         this.lookupResult = lookupResult;
         this.lookupResult.registerDataSetObserver(observer);
+        refresh();
+    }
+
+    /**
+     * Re-snapshots the live lookup result when the lookup screen resumes. An external
+     * ACTION_PROCESS_TEXT lookup can finish while this Activity is paused; refreshing
+     * here prevents the RecyclerView from retaining its pre-lookup empty state.
+     */
+    public void refresh() {
+        list = new ArrayList<>(lookupResult.getList());
+        notifyDataSetChanged();
     }
 
     @Override
