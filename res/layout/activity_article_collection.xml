@@ -2,7 +2,7 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/layout" android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/colorSurface">
     <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/colorSurface"
-        android:elevation="0dp" android:stateListAnimator="@null" app:elevation="0dp" app:liftOnScroll="false">
+        android:elevation="0dp" android:stateListAnimator="@null" app:elevation="0dp" app:liftOnScroll="false" app:statusBarForeground="?attr/colorSurface">
         <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
             android:background="?attr/colorSurface" android:stateListAnimator="@null" app:titleTextColor="?attr/colorOnSurface" app:subtitleTextColor="?attr/colorOnSurfaceVariant" />
         <com.google.android.material.tabs.TabLayout android:id="@+id/tabs" android:layout_width="match_parent" android:layout_height="48dp"

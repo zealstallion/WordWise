@@ -423,7 +423,19 @@ public class ArticleWebView extends SearchableWebView {
         if (Log.isLoggable(TAG, Log.DEBUG)) {
             Log.d(TAG, js);
         }
-        loadUrl(js);
+        if (getSettings().getJavaScriptEnabled()) {
+            String script = js.startsWith("javascript:") ? js.substring("javascript:".length()) : js;
+            // Apply WordWise reading styles after the dictionary stylesheet has completed.
+            evaluateJavascript(script, value -> post(this::applyWordWiseArticleTheme));
+        } else {
+            loadUrl(js);
+        }
+    }
+
+    private void applyWordWiseArticleTheme() {
+        if (!getSettings().getJavaScriptEnabled()) return;
+        String theme = Utils.isNightMode(getContext()) ? "ww-dark" : "ww-light";
+        evaluateJavascript(WORDWISE_ARTICLE_STYLE_SCRIPT.replace("__WW_THEME__", theme), null);
     }
 
     public void applyTextZoomPref() {
@@ -482,6 +494,7 @@ public class ArticleWebView extends SearchableWebView {
     @JavascriptInterface
     public void onStyleSet(String title) {
         applyStylePref.cancel();
+        post(this::applyWordWiseArticleTheme);
     }
 
     /**
@@ -644,10 +657,12 @@ public class ArticleWebView extends SearchableWebView {
             } else {
                 Log.w(TAG, "onPageFinished: Unexpected page finished event for " + url);
             }
-            view.loadUrl("javascript:" + StyleJsUtils.getStyleSwitcherJs() + ";$SLOB.setStyleTitles($styleSwitcher.getTitles())");
-            applyStylePref();
             if (view.getSettings().getJavaScriptEnabled()) {
-                view.evaluateJavascript(WORDWISE_ARTICLE_STYLE_SCRIPT.replace("__WW_THEME__", Utils.isNightMode(view.getContext()) ? "ww-dark" : "ww-light"), null);
+                // Initialise the dictionary switcher, then apply the saved style. setStyle()
+                // reapplies the WordWise palette after the dictionary CSS has finished.
+                view.evaluateJavascript(
+                        StyleJsUtils.getStyleSwitcherJs() + ";$SLOB.setStyleTitles($styleSwitcher.getTitles())",
+                        value -> applyStylePref());
             }
             view.setVisibility(WebView.VISIBLE);
         }
