@@ -115,6 +115,7 @@
     <string name="setting_clear_cache_subtitle">Delete cached content including remote images</string>
     <string name="confirm_clear_cached_content">Clear cached content?</string>
     <string name="article_collection_nothing_found">Nothing found</string>
+    <string name="article_collection_dictionaries_loading">Dictionaries are still loading. Please try the lookup again shortly.</string>
     <string name="article_collection_selected_not_available">Selected article is not available</string>
     <string name="article_collection_nothing_to_lookup">Nothing to look up</string>
     <string name="article_view_msg_not_found">Not found</string>
