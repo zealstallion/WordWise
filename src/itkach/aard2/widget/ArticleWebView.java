@@ -98,7 +98,12 @@ public class ArticleWebView extends SearchableWebView {
                   border-color:var(--ww-line)!important;
                   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;
                 }
+                html, body {
+                  max-width:100%!important;
+                  overflow-x:hidden!important;
+                }
                 body {
+                  box-sizing:border-box!important;
                   margin:16px 16px 28px!important;
                   padding:0!important;
                   font-size:1rem!important;
@@ -155,10 +160,51 @@ public class ArticleWebView extends SearchableWebView {
                   text-decoration-thickness:1px;
                   text-underline-offset:.16em;
                 }
-                /* Wiktionary audio is a JavaScript link, not a native HTML audio element.
-                   Keep the link inline, but do not draw a pill/box around it. */
-                html.ww-light body a[onclick*="playAudio"],
-                html.ww-dark body a[onclick*="playAudio"],
+                /* Keep the dictionary's audio action visible and compact. The link calls
+                   $SLOB.playAudio(); its visible glyph is supplied here so it survives
+                   dictionary styles that use a background sprite for the original icon. */
+                html.ww-light body a[href*="playAudio"],
+                html.ww-dark body a[href*="playAudio"],
+                html.ww-light body a[href*="playAudio"], a[onclick*="playAudio"],
+                html.ww-dark body a[href*="playAudio"], a[onclick*="playAudio"] {
+                  display:inline-flex!important;
+                  align-items:center!important;
+                  justify-content:center!important;
+                  box-sizing:border-box!important;
+                  width:1.65em!important;
+                  min-width:1.65em!important;
+                  max-width:1.65em!important;
+                  height:1.65em!important;
+                  margin:0 .12em!important;
+                  padding:0!important;
+                  border:0!important;
+                  border-radius:50%!important;
+                  background:var(--ww-soft)!important;
+                  color:var(--ww-accent)!important;
+                  vertical-align:middle!important;
+                  white-space:nowrap!important;
+                  text-decoration:none!important;
+                  font-size:.9em!important;
+                  line-height:1!important;
+                  overflow:hidden!important;
+                }
+                html.ww-light body a[href*="playAudio"]::before,
+                html.ww-dark body a[href*="playAudio"]::before,
+                html.ww-light body a[href*="playAudio"], a[onclick*="playAudio"]::before,
+                html.ww-dark body a[href*="playAudio"], a[onclick*="playAudio"]::before {
+                  content:"▶";
+                  display:block!important;
+                  font-size:.78em!important;
+                  line-height:1!important;
+                }
+                html.ww-light body a[href*="playAudio"] img,
+                html.ww-dark body a[href*="playAudio"] img,
+                html.ww-light body a[href*="playAudio"], a[onclick*="playAudio"] img,
+                html.ww-dark body a[href*="playAudio"], a[onclick*="playAudio"] img {
+                  display:none!important;
+                }
+                html.ww-light body a[href*="playAudio"], a[onclick*="playAudio"],
+                html.ww-dark body a[href*="playAudio"], a[onclick*="playAudio"],
                 html.ww-light body a[href$=".mp3" i],
                 html.ww-dark body a[href$=".mp3" i],
                 html.ww-light body a[href$=".wav" i],
@@ -200,8 +246,8 @@ public class ArticleWebView extends SearchableWebView {
                   vertical-align:middle!important;
                 }
                 /* Wiktionary audio controls are playAudio links inside pronunciation tables. */
-                html.ww-light body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]),
-                html.ww-dark body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) {
+                html.ww-light body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]),
+                html.ww-dark body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) {
                   display:inline-table!important;
                   width:auto!important;
                   max-width:100%!important;
@@ -210,12 +256,12 @@ public class ArticleWebView extends SearchableWebView {
                   border-collapse:separate!important;
                   background:transparent!important;
                 }
-                html.ww-light body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) tr,
-                html.ww-dark body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) tr,
-                html.ww-light body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) td,
-                html.ww-dark body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) td,
-                html.ww-light body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) th,
-                html.ww-dark body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) th {
+                html.ww-light body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) tr,
+                html.ww-dark body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) tr,
+                html.ww-light body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) td,
+                html.ww-dark body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) td,
+                html.ww-light body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) th,
+                html.ww-dark body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) th {
                   border:0!important;
                   background:transparent!important;
                   padding:0 .18em!important;
@@ -227,8 +273,8 @@ public class ArticleWebView extends SearchableWebView {
                 html.ww-light body .sound *, html.ww-dark body .sound *,
                 html.ww-light body .sound-link *, html.ww-dark body .sound-link *,
                 html.ww-light body .dsl-sound *, html.ww-dark body .dsl-sound *,
-                html.ww-light body a[onclick*="playAudio"] *,
-                html.ww-dark body a[onclick*="playAudio"] *,
+                html.ww-light body a[href*="playAudio"], a[onclick*="playAudio"] *,
+                html.ww-dark body a[href*="playAudio"], a[onclick*="playAudio"] *,
                 html.ww-light body a[href$=".mp3" i] *,
                 html.ww-dark body a[href$=".mp3" i] *,
                 html.ww-light body a[href$=".wav" i] *,
@@ -315,7 +361,8 @@ public class ArticleWebView extends SearchableWebView {
                 pre { padding:.8em!important; overflow-x:auto!important; }
                 code { padding:.08em .24em!important; }
                 mark { background:var(--ww-soft)!important; color:var(--ww-ink)!important; }
-                table { border-collapse:collapse!important; max-width:100%!important; border-color:var(--ww-line)!important; }
+                table { border-collapse:collapse!important; width:auto!important; max-width:100%!important; border-color:var(--ww-line)!important; }
+                td,th { max-width:100%!important; overflow-wrap:break-word!important; }
                 th { background:var(--ww-soft)!important; color:var(--ww-accent)!important; font-weight:700!important; }
                 th,td { border:1px solid var(--ww-line)!important; padding:.44em .56em!important; }
                 img,video,svg,canvas { max-width:100%!important; height:auto; }
@@ -326,13 +373,13 @@ public class ArticleWebView extends SearchableWebView {
               (document.head || root).appendChild(style);
 
               function normalizeAudioControls() {
-                var audioSelector = 'audio,a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".wav" i],a[href$=".ogg" i],a[href$=".spx" i],.audio,.audio-link,.audio-button,.sound,.sound-link,.dsl-sound,button[aria-label*="audio" i],button[title*="audio" i]';
+                var audioSelector = 'audio,a[href*="playAudio"], a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".wav" i],a[href$=".ogg" i],a[href$=".spx" i],.audio,.audio-link,.audio-button,.sound,.sound-link,.dsl-sound,button[aria-label*="audio" i],button[title*="audio" i]';
                 document.querySelectorAll(audioSelector).forEach(function (el) {
                   var isNativeAudio = el.tagName === 'AUDIO';
-                  el.style.setProperty('display', isNativeAudio ? 'inline-block' : 'inline', 'important');
-                  el.style.setProperty('width', isNativeAudio ? 'min(100%, 240px)' : 'auto', 'important');
+                  el.style.setProperty('display', isNativeAudio ? 'inline-block' : (el.matches('a[href*="playAudio"],a[onclick*="playAudio"]') ? 'inline-flex' : 'inline'), 'important');
+                  el.style.setProperty('width', isNativeAudio ? 'min(100%, 240px)' : (el.matches('a[href*="playAudio"],a[onclick*="playAudio"]') ? '1.65em' : 'auto'), 'important');
                   el.style.setProperty('min-width', '0', 'important');
-                  el.style.setProperty('max-width', '100%', 'important');
+                  el.style.setProperty('max-width', el.matches('a[href*="playAudio"],a[onclick*="playAudio"]') ? '1.65em' : '100%', 'important');
                   var audioLabel = el.closest('span.audio,span.audio-link,span.audio-button,span.sound,span.sound-link,span.dsl-sound');
                   if (!audioLabel && el.parentElement && el.parentElement.tagName === 'SPAN'
                       && (el.parentElement.textContent || '').length <= 80) {
@@ -347,7 +394,7 @@ public class ArticleWebView extends SearchableWebView {
                     audioLabel.style.setProperty('max-width', 'none', 'important');
                   }
                   var audioTable = el.closest('table');
-                  if (audioTable && (el.tagName === 'AUDIO' || audioTable.querySelector('audio,a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".ogg" i],a[href$=".wav" i],a[href$=".spx" i]'))) {
+                  if (audioTable && (el.tagName === 'AUDIO' || audioTable.querySelector('audio,a[href*="playAudio"], a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".ogg" i],a[href$=".wav" i],a[href$=".spx" i]'))) {
                     audioTable.style.setProperty('display', 'inline-table', 'important');
                     audioTable.style.setProperty('width', 'auto', 'important');
                     audioTable.style.setProperty('max-width', '100%', 'important');
