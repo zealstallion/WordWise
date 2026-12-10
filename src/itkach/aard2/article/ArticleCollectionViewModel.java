@@ -195,15 +195,15 @@ public class ArticleCollectionViewModel extends AndroidViewModel {
             throw new RuntimeException(msg);
         }
         LookupResult lookupResult = new LookupResult(20, 1);
-        Iterator<DictionaryEntry> result = stemLookup(lookupKey, preferredDictId);
-        lookupResult.setResult(result);
-        ((itkach.aard2.Application) getApplication()).lookupAsync(lookupKey);
+        StemLookupResult stemResult = stemLookup(lookupKey, preferredDictId);
+        lookupResult.setResult(stemResult.entries);
+        application.lookupAsync(lookupKey, stemResult.searchKey, preferredDictId);
         return new LookupResultWrapper(lookupResult, item -> item);
     }
 
     @NonNull
-    private Iterator<DictionaryEntry> stemLookup(@NonNull String lookupKey,
-                                                   @Nullable String preferredDictId) {
+    private StemLookupResult stemLookup(@NonNull String lookupKey,
+                                         @Nullable String preferredDictId) {
         SlobHelper.PeekableEntryIterator result;
         final int length = lookupKey.length();
         String currentLookupKey = lookupKey;
@@ -221,7 +221,19 @@ public class ArticleCollectionViewModel extends AndroidViewModel {
             currentLookupKey = currentLookupKey.substring(0, currentLength - 1);
             currentLength = currentLookupKey.length();
         } while (length - currentLength < 5 && currentLength > 0);
-        return result;
+        return new StemLookupResult(currentLookupKey, result);
+    }
+
+    private static final class StemLookupResult {
+        @NonNull
+        final String searchKey;
+        @NonNull
+        final Iterator<DictionaryEntry> entries;
+
+        StemLookupResult(@NonNull String searchKey, @NonNull Iterator<DictionaryEntry> entries) {
+            this.searchKey = searchKey;
+            this.entries = entries;
+        }
     }
 
     private static class ToEntryWithFragment implements LookupResultWrapper.ToEntry<DictionaryEntry> {
