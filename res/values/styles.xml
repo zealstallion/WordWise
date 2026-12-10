@@ -37,6 +37,7 @@
         <item name="android:windowAllowReturnTransitionOverlap">true</item>
     </style>
     <style name="Widget.AppTheme.CardView.ListItem" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
         <item name="cardCornerRadius">16dp</item>
         <item name="android:layout_marginTop">3dp</item><item name="android:layout_marginBottom">3dp</item>
         <item name="android:layout_marginStart">12dp</item><item name="android:layout_marginEnd">12dp</item>
