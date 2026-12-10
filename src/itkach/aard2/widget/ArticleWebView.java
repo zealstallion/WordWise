@@ -54,6 +54,64 @@ import itkach.aard2.utils.Utils;
 public class ArticleWebView extends SearchableWebView {
     public static final String TAG = ArticleWebView.class.getSimpleName();
 
+    /**
+     * Adds lightweight disclosure controls to dictionary article headings. Core parts of
+     * speech and etymology stay open; secondary sections start collapsed to keep long
+     * entries readable. The original article markup and dictionary data remain untouched.
+     */
+    private static final String COLLAPSIBLE_SECTIONS_SCRIPT = """
+            (function () {
+              if (document.getElementById('wordwise-section-style')) return;
+              var style = document.createElement('style');
+              style.id = 'wordwise-section-style';
+              style.textContent = '.ww-section-heading{display:flex;align-items:center;gap:.6em;cursor:pointer;border-radius:12px;padding:.5em .7em;margin:.8em 0 .25em;background:rgba(127,127,127,.09)}' +
+                '.ww-section-heading:after{content:"⌄";font-size:1.1em;margin-left:auto;transition:transform .18s ease;opacity:.7}' +
+                '.ww-section-heading[aria-expanded="true"]:after{transform:rotate(180deg)}' +
+                '.ww-section-body{padding:0 .25em}';
+              (document.head || document.documentElement).appendChild(style);
+              var headings = Array.prototype.slice.call(document.querySelectorAll('h2,h3,h4,h5,h6'));
+              headings.forEach(function (heading) {
+                if (heading.dataset.wwProcessed) return;
+                var level = Number(heading.tagName.substring(1));
+                var body = document.createElement('div');
+                body.className = 'ww-section-body';
+                var next = heading.nextElementSibling;
+                while (next) {
+                  var nextLevel = /^H[2-6]$/.test(next.tagName) ? Number(next.tagName.substring(1)) : 99;
+                  if (nextLevel <= level) break;
+                  var current = next;
+                  next = next.nextElementSibling;
+                  body.appendChild(current);
+                }
+                if (!body.childNodes.length) return;
+                heading.dataset.wwProcessed = '1';
+                heading.classList.add('ww-section-heading');
+                var label = (heading.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+                var expanded = /^(etymology|noun|verb|adjective)(?:\\b|\\s|$)/.test(label);
+                heading.setAttribute('role', 'button');
+                heading.setAttribute('tabindex', '0');
+                heading.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+                heading.parentNode.insertBefore(body, heading.nextSibling);
+                body.hidden = !expanded;
+                function toggle() {
+                  var open = heading.getAttribute('aria-expanded') !== 'true';
+                  heading.setAttribute('aria-expanded', open ? 'true' : 'false');
+                  body.hidden = !open;
+                }
+                heading.addEventListener('click', function (event) {
+                  if (event.target.closest && event.target.closest('a')) return;
+                  toggle();
+                });
+                heading.addEventListener('keydown', function (event) {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    toggle();
+                  }
+                });
+              });
+            })();
+            """;
+
     public static final String LOCALHOST = SlobHelper.LOCALHOST;
 
     private static final Set<String> EXTERNAL_SCHEMES = new HashSet<String>() {{
@@ -476,6 +534,9 @@ public class ArticleWebView extends SearchableWebView {
             }
             view.loadUrl("javascript:" + StyleJsUtils.getStyleSwitcherJs() + ";$SLOB.setStyleTitles($styleSwitcher.getTitles())");
             applyStylePref();
+            if (view.getSettings().getJavaScriptEnabled()) {
+                view.evaluateJavascript(COLLAPSIBLE_SECTIONS_SCRIPT, null);
+            }
             view.setVisibility(WebView.VISIBLE);
         }
 
