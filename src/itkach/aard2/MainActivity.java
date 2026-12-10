@@ -33,6 +33,7 @@ import androidx.viewpager.widget.ViewPager;
 
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigation.NavigationBarView;
 
@@ -116,6 +117,28 @@ public class MainActivity extends AppCompatActivity implements NavigationBarView
         });
     }
 
+
+    /** Keeps the edge-to-edge system bars on exactly the same surface as the app chrome. */
+    private void applyParchmentSystemBars() {
+        int surface = MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface, android.graphics.Color.WHITE);
+        getWindow().getDecorView().setBackgroundColor(surface);
+        getWindow().setStatusBarColor(surface);
+        getWindow().setNavigationBarColor(surface);
+        View root = findViewById(R.id.layout);
+        if (root != null) root.setBackgroundColor(surface);
+        androidx.appcompat.widget.Toolbar toolbar = findViewById(R.id.toolbar);
+        if (toolbar != null) {
+            toolbar.setBackgroundColor(surface);
+            toolbar.setTitleTextColor(MaterialColors.getColor(toolbar, com.google.android.material.R.attr.colorOnSurface));
+            toolbar.setSubtitleTextColor(MaterialColors.getColor(toolbar, com.google.android.material.R.attr.colorOnSurfaceVariant));
+        }
+        androidx.core.view.WindowInsetsControllerCompat bars =
+                androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        boolean lightBars = !Utils.isNightMode(this);
+        bars.setAppearanceLightStatusBars(lightBars);
+        bars.setAppearanceLightNavigationBars(lightBars);
+    }
+
     public void onCreate(@Nullable Bundle savedInstanceState) {
         EdgeToEdge.enable(this);
         savedInstanceState = Utils.sanitizeSavedState(savedInstanceState, getClassLoader());
@@ -123,6 +146,7 @@ public class MainActivity extends AppCompatActivity implements NavigationBarView
         Utils.updateNightMode();
         setContentView(R.layout.activity_main);
         setSupportActionBar(findViewById(R.id.toolbar));
+        applyParchmentSystemBars();
 
         appSectionsPagerAdapter = new AppSectionsPagerAdapter(getSupportFragmentManager(), AppPrefs.disableBookmarks(), AppPrefs.disableHistory());
 

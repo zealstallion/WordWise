@@ -94,6 +94,29 @@ public class ArticleCollectionActivity extends AppCompatActivity
         }
     };
 
+
+    /** Makes the status/navigation bar backdrop, toolbar and reader share one surface token. */
+    private void applyParchmentSystemBars() {
+        int surface = MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface, android.graphics.Color.WHITE);
+        getWindow().getDecorView().setBackgroundColor(surface);
+        getWindow().setStatusBarColor(surface);
+        getWindow().setNavigationBarColor(surface);
+        android.view.View root = findViewById(R.id.layout);
+        if (root != null) root.setBackgroundColor(surface);
+        androidx.appcompat.widget.Toolbar toolbar = findViewById(R.id.toolbar);
+        if (toolbar != null) {
+            toolbar.setBackgroundColor(surface);
+            toolbar.setTitleTextColor(MaterialColors.getColor(toolbar, com.google.android.material.R.attr.colorOnSurface));
+            toolbar.setSubtitleTextColor(MaterialColors.getColor(toolbar, com.google.android.material.R.attr.colorOnSurfaceVariant));
+        }
+        TabLayout tabs = findViewById(R.id.tabs);
+        if (tabs != null) tabs.setBackgroundColor(surface);
+        WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        boolean lightBars = !Utils.isNightMode(this);
+        bars.setAppearanceLightStatusBars(lightBars);
+        bars.setAppearanceLightNavigationBars(lightBars);
+    }
+
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         EdgeToEdge.enable(this);
@@ -104,6 +127,7 @@ public class ArticleCollectionActivity extends AppCompatActivity
         Utils.updateNightMode();
         setContentView(R.layout.activity_article_collection_loading);
         setSupportActionBar(findViewById(R.id.toolbar));
+        applyParchmentSystemBars();
         viewModel = new ViewModelProvider(this).get(ArticleCollectionViewModel.class);
         getOnBackPressedDispatcher().addCallback(this, exitFullscreenCallback);
 
@@ -124,6 +148,7 @@ public class ArticleCollectionActivity extends AppCompatActivity
 
             setContentView(R.layout.activity_article_collection);
             setSupportActionBar(findViewById(R.id.toolbar));
+            applyParchmentSystemBars();
             requireActionBar().setDisplayHomeAsUpEnabled(true);
             // The new toolbar is created after onResume() applied the pref
             applyFullScreenPref();
@@ -301,6 +326,7 @@ public class ArticleCollectionActivity extends AppCompatActivity
         super.onResume();
         Log.d(TAG, "[F] Resume");
         applyFullScreenPref();
+        applyParchmentSystemBars();
         applySwipeNavigationPref();
         prefs().registerOnSharedPreferenceChangeListener(this);
     }

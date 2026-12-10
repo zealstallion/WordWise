@@ -4,7 +4,7 @@
     <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/colorSurface"
         android:elevation="0dp" android:stateListAnimator="@null" app:elevation="0dp" app:liftOnScroll="false">
         <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorSurface" android:stateListAnimator="@null" />
+            android:background="?attr/colorSurface" android:stateListAnimator="@null" app:titleTextColor="?attr/colorOnSurface" app:subtitleTextColor="?attr/colorOnSurfaceVariant" />
         <com.google.android.material.tabs.TabLayout android:id="@+id/tabs" android:layout_width="match_parent" android:layout_height="48dp"
             android:background="?attr/colorSurface" android:stateListAnimator="@null" app:tabMode="scrollable" app:tabGravity="start"
             app:tabIndicatorColor="?attr/colorPrimary" app:tabIndicatorHeight="2dp" app:tabSelectedTextColor="?attr/colorOnSurface"

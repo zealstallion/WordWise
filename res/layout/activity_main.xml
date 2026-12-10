@@ -4,7 +4,8 @@
     <com.google.android.material.appbar.AppBarLayout android:id="@+id/appBar" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:background="?attr/colorSurface" android:elevation="0dp" android:stateListAnimator="@null" app:elevation="0dp" app:liftOnScroll="false">
         <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorSurface" android:stateListAnimator="@null" app:contentInsetStartWithNavigation="8dp" />
+            android:background="?attr/colorSurface" android:stateListAnimator="@null" app:titleTextColor="?attr/colorOnSurface"
+            app:subtitleTextColor="?attr/colorOnSurfaceVariant" app:contentInsetStartWithNavigation="8dp" />
     </com.google.android.material.appbar.AppBarLayout>
     <androidx.appcompat.widget.LinearLayoutCompat android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
