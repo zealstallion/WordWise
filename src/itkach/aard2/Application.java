@@ -103,13 +103,30 @@ public class Application extends android.app.Application {
     private String currentLookupQuery;
     private final AtomicLong lookupGeneration = new AtomicLong();
 
-    public synchronized void lookupAsync(@NonNull String query) {
+    public void lookupAsync(@NonNull String query) {
+        lookupAsyncInternal(query, query, null, false);
+    }
+
+    /**
+     * Publishes the original text in the search field while searching a normalized/stemmed
+     * key. Used by external text-selection lookups so the main lookup tab shows the same
+     * results as the article that was opened.
+     */
+    public void lookupAsync(@NonNull String query, @NonNull String searchKey,
+                            @Nullable String preferredDictId) {
+        lookupAsyncInternal(query, searchKey, preferredDictId, true);
+    }
+
+    private synchronized void lookupAsyncInternal(@NonNull String query,
+                                                   @NonNull String searchKey,
+                                                   @Nullable String preferredDictId,
+                                                   boolean activeOnly) {
         long generation = lookupGeneration.incrementAndGet();
         if (currentLookupTask != null) {
             currentLookupTask.cancel(true);
             String canceledQuery = currentLookupQuery;
             if (canceledQuery != null) {
-                ThreadUtils.postOnMainThread(() -> notifyLookupCanceled(canceledQuery));
+                notifyLookupCanceled(canceledQuery);
             }
             currentLookupTask = null;
         }
@@ -123,7 +140,9 @@ public class Application extends android.app.Application {
         }
 
         currentLookupTask = ThreadUtils.postOnBackgroundThread(() -> {
-            Iterator<DictionaryEntry> result = SlobHelper.getInstance().find(query);
+            Iterator<DictionaryEntry> result = activeOnly
+                    ? SlobHelper.getInstance().find(searchKey, preferredDictId, true)
+                    : SlobHelper.getInstance().find(searchKey, preferredDictId);
             if (Thread.currentThread().isInterrupted() || generation != lookupGeneration.get()) {
                 return;
             }
