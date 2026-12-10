@@ -620,12 +620,11 @@ public class SettingsListAdapter extends RecyclerView.Adapter<SettingsListAdapte
         View view = holder.itemView;
         MaterialButton exportBtn = view.findViewById(R.id.export_backup_button);
         MaterialButton importBtn = view.findViewById(R.id.import_backup_button);
-        MaterialButton createSyncBtn = view.findViewById(R.id.create_sync_button);
-        MaterialButton connectSyncBtn = view.findViewById(R.id.connect_sync_button);
+        MaterialButton chooseFolderBtn = view.findViewById(R.id.create_sync_button);
         MaterialButton syncNowBtn = view.findViewById(R.id.sync_now_button);
         MaterialTextView subtitle = view.findViewById(R.id.subtitle);
         SharedPreferences syncPrefs = context.getSharedPreferences("wordwise_sync", Activity.MODE_PRIVATE);
-        boolean connected = syncPrefs.getString("sync_document_uri", null) != null;
+        boolean connected = syncPrefs.getString("sync_folder_uri", null) != null;
         long lastSync = syncPrefs.getLong("last_sync_at", 0L);
         boolean failed = syncPrefs.contains("last_sync_error");
         if (!connected) {
@@ -648,11 +647,8 @@ public class SettingsListAdapter extends RecyclerView.Adapter<SettingsListAdapte
         importBtn.setOnClickListener(v -> {
             if (fragment instanceof SettingsFragment) ((SettingsFragment) fragment).importBackup();
         });
-        createSyncBtn.setOnClickListener(v -> {
-            if (fragment instanceof SettingsFragment) ((SettingsFragment) fragment).createSyncFile();
-        });
-        connectSyncBtn.setOnClickListener(v -> {
-            if (fragment instanceof SettingsFragment) ((SettingsFragment) fragment).connectSyncFile();
+        chooseFolderBtn.setOnClickListener(v -> {
+            if (fragment instanceof SettingsFragment) ((SettingsFragment) fragment).selectSyncthingFolder();
         });
         syncNowBtn.setOnClickListener(v -> {
             if (fragment instanceof SettingsFragment) ((SettingsFragment) fragment).syncNow();
