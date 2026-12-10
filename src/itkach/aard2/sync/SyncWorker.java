@@ -79,7 +79,7 @@ public final class SyncWorker extends Worker {
                 }
                 prefs.edit().putString("last_sync_error", "conflict").apply();
                 return Result.retry();
-            } catch (SecurityException | IOException | RuntimeException e) {
+            } catch (IOException | RuntimeException e) {
                 Log.w(TAG, "Sync attempt failed", e);
                 prefs.edit().putString("last_sync_error", e.getClass().getSimpleName()).apply();
                 return Result.retry();
