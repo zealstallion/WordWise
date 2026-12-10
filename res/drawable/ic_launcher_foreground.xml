@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Upright dictionary book; the full mark stays within the adaptive-icon safe area. -->
+    <!-- Slightly inset for launcher masks on different Android skins. -->
+    <group android:scaleX="0.94" android:scaleY="0.94" android:pivotX="54" android:pivotY="54">
     <path android:fillColor="#FF243A82"
         android:pathData="M34,20 H75 C83,20 88,25 88,33 V75 C88,83 83,88 75,88 H33 C25,88 20,83 20,75 V33 C20,25 26,20 34,20 Z" />
     <path android:fillColor="#FF1D2D68"
@@ -19,4 +20,5 @@
     <path android:fillColor="#FFFFE8C2"
         android:pathData="M27,72 H83 V78 C83,82 80,85 75,85 H34 C29,85 26,82 26,78 Z" />
     <path android:fillColor="#FFE6AE65" android:pathData="M27,72 H83 V76 H27 Z" />
+    </group>
 </vector>
