@@ -35,7 +35,7 @@ public final class BlobDescriptorBackup {
     public static final String FORMAT = "oss-dict-backup";
 
     /** Layout version of the file this class writes. Older versions stay readable. */
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
 
     private static final String PROP_FORMAT = "format";
     private static final String PROP_VERSION = "version";
