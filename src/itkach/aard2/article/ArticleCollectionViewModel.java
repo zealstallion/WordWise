@@ -80,8 +80,10 @@ public class ArticleCollectionViewModel extends AndroidViewModel {
             articleUri = intent.getData();
             int currentPosition = intent.getIntExtra("position", 0);
             if (!SlobHelper.getInstance().awaitInitialized(INIT_TIMEOUT_MS)) {
-                // Search anyway with whatever loaded so far: no worse than failing outright.
+                // Searching a partially loaded dictionary set creates false "not found" results.
                 Log.w(TAG, String.format("Dictionaries still loading after %d ms", INIT_TIMEOUT_MS));
+                failureMessageLiveData.postValue(application.getString(R.string.article_collection_dictionaries_loading));
+                return;
             }
             try {
                 BlobListWrapper result;
@@ -120,7 +122,7 @@ public class ArticleCollectionViewModel extends AndroidViewModel {
     @Nullable
     private BlobListWrapper createFromUri(@NonNull Uri articleUrl, @NonNull Intent intent) {
         String host = articleUrl.getHost();
-        if (!(host.startsWith("localhost") || host.startsWith(SlobHelper.LOCALHOST))) {
+        if (host == null || !(host.startsWith("localhost") || host.startsWith(SlobHelper.LOCALHOST))) {
             return createFromIntent(intent);
         }
         BlobDescriptor bd = BlobDescriptor.fromUri(articleUrl);
