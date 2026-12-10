@@ -73,15 +73,15 @@ public class ArticleWebView extends SearchableWebView {
               style.textContent = `
                 .ww-light {
                   color-scheme: light;
-                  --ww-paper:#F4EBDD; --ww-ink:#30271D; --ww-muted:#6A5B49;
-                  --ww-accent:#65492E; --ww-link:#78532F; --ww-line:#D8C7AA;
-                  --ww-soft:#EDE1CE; --ww-soft-alt:#F0E6D6; --ww-code:#E7D9C2;
+                  --ww-paper:#F5F6F8; --ww-ink:#1B1B1F; --ww-muted:#5F6368;
+                  --ww-accent:#405B91; --ww-link:#315DA8; --ww-line:#C4C7CF;
+                  --ww-soft:#E7EAF2; --ww-soft-alt:#EFF1F7; --ww-code:#E2E5EC;
                 }
                 .ww-dark {
                   color-scheme: dark;
-                  --ww-paper:#211C16; --ww-ink:#EEE5D6; --ww-muted:#C8B99F;
-                  --ww-accent:#E3C99D; --ww-link:#E9C98F; --ww-line:#5A4A35;
-                  --ww-soft:#332A1F; --ww-soft-alt:#2A241B; --ww-code:#3B3022;
+                  --ww-paper:#171A20; --ww-ink:#E3E7ED; --ww-muted:#BEC7D2;
+                  --ww-accent:#B7C9DF; --ww-link:#B7C9DF; --ww-line:#48515E;
+                  --ww-soft:#2B323C; --ww-soft-alt:#242A32; --ww-code:#333B46;
                 }
                 html.ww-light, html.ww-light body,
                 html.ww-dark, html.ww-dark body {
@@ -121,15 +121,15 @@ public class ArticleWebView extends SearchableWebView {
                 }
                 html.ww-light body h2, html.ww-dark body h2 {
                   color:var(--ww-accent)!important;
-                  font-size:1.22rem!important;
-                  font-weight:720!important;
+                  font-size:1.18rem!important;
+                  font-weight:650!important;
                   letter-spacing:-.012em!important;
                   line-height:1.32!important;
                   margin:1.55em 0 .62em!important;
-                  padding:0 0 .4em!important;
-                  border:0!important;
-                  border-bottom:1px solid var(--ww-line)!important;
-                  background:transparent!important;
+                  padding:.62em .78em!important;
+                  border:1px solid var(--ww-line)!important;
+                  border-radius:14px!important;
+                  background:var(--ww-soft)!important;
                 }
                 html.ww-light body h3, html.ww-dark body h3 {
                   color:var(--ww-accent)!important;
