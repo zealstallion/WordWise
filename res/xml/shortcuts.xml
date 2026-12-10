@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    Static launcher shortcuts (API 25+, ignored below that).
-    The intent target cannot reference BuildConfig, hence the literal applicationId.
--->
+<!-- Static launcher shortcut. Keep the action in sync with MainActivity.ACTION_LOOKUP. -->
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <shortcut
@@ -13,8 +10,8 @@
         android:shortcutLongLabel="@string/shortcut_lookup_long_label"
         android:shortcutShortLabel="@string/shortcut_lookup_short_label">
         <intent
-            android:action="com.akylas.aard2.action.LOOKUP"
+            android:action="com.zest.wordwise.action.LOOKUP"
             android:targetClass="itkach.aard2.MainActivity"
-            android:targetPackage="com.akylas.aard2" />
+            android:targetPackage="com.zest.wordwise" />
     </shortcut>
 </shortcuts>
