@@ -9,6 +9,8 @@ import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Gravity;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -16,6 +18,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SearchView;
+import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -34,6 +37,7 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
     private final Handler lookupHandler = new Handler(Looper.getMainLooper());
     @Nullable private Runnable scheduledLookup;
     private SearchView searchView;
+    @Nullable private Toolbar lookupToolbar;
     private LookupResultAdapter listAdapter;
     private LookupViewModel viewModel;
 
@@ -59,7 +63,7 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
         FragmentActivity activity = requireActivity();
         if (activity instanceof MainActivity) {
             ((MainActivity) activity).requireActionBar().setTitle(null);
-            ((MainActivity) activity).requireActionBar().setSubtitle(R.string.subtitle_lookup);
+            ((MainActivity) activity).requireActionBar().setSubtitle(null);
             if (AppPrefs.disableRandomLookup()) {
                 ((MainActivity) activity).hideFab();
             } else {
@@ -102,6 +106,15 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
         MenuItem lookupMenu = menu.findItem(R.id.action_lookup);
         View filterActionView = lookupMenu.getActionView();
         searchView = filterActionView.findViewById(R.id.search);
+        // Place the lookup field as a true centered Toolbar child. An action-view item
+        // lives in the end-aligned ActionMenuView and can never be geometrically centered.
+        ViewGroup oldParent = (ViewGroup) searchView.getParent();
+        if (oldParent != null) oldParent.removeView(searchView);
+        lookupToolbar = ((MainActivity) requireActivity()).requireActionBar();
+        lookupMenu.setVisible(false);
+        Toolbar.LayoutParams centeredParams = new Toolbar.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER);
+        lookupToolbar.addView(searchView, centeredParams);
         searchView.setQueryHint(lookupMenu.getTitle());
         searchView.setIconified(false);
         searchView.setMaxWidth(Integer.MAX_VALUE);
@@ -226,6 +239,10 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
             lookupHandler.removeCallbacks(scheduledLookup);
             scheduledLookup = null;
         }
+        if (searchView != null && lookupToolbar != null && searchView.getParent() == lookupToolbar) {
+            lookupToolbar.removeView(searchView);
+        }
+        lookupToolbar = null;
         searchView = null;
         super.onDestroyView();
     }
