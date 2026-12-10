@@ -104,7 +104,8 @@ public class ArticleWebView extends SearchableWebView {
                   font-size:1rem!important;
                   line-height:1.62!important;
                   -webkit-text-size-adjust:100%;
-                  overflow-wrap:anywhere;
+                  overflow-wrap:break-word;
+                  word-break:normal;
                 }
                 html.ww-light body h1, html.ww-dark body h1 {
                   color:var(--ww-ink)!important;
