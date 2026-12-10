@@ -40,6 +40,7 @@ import itkach.aard2.dictionaries.DictionaryFolderManager;
 import itkach.aard2.utils.ThreadUtils;
 import itkach.aard2.utils.Utils;
 import itkach.aard2.widget.RecyclerView;
+import itkach.aard2.sync.SyncScheduler;
 
 public class SettingsFragment extends Fragment {
     private final static String TAG = SettingsFragment.class.getSimpleName();
@@ -283,56 +284,19 @@ public class SettingsFragment extends Fragment {
         } catch (SecurityException ignored) { /* Some providers return already-persisted grants. */ }
         requireActivity().getSharedPreferences(SYNC_PREFS, Context.MODE_PRIVATE).edit()
                 .putString(SYNC_URI_KEY, uri.toString()).apply();
+        SyncScheduler.schedule(requireContext());
+        SyncScheduler.syncNow(requireContext());
     }
 
-    /** Merges both devices' bookmarks/history and writes the merged snapshot back to the shared file. */
+    /** Queues a conflict-aware sync; WorkManager retries when Drive is temporarily unavailable. */
     public void syncNow() {
-        Context appContext = requireContext().getApplicationContext();
-        SharedPreferences prefs = appContext.getSharedPreferences(SYNC_PREFS, Context.MODE_PRIVATE);
-        String savedUri = prefs.getString(SYNC_URI_KEY, null);
-        if (savedUri == null) {
+        if (requireContext().getSharedPreferences(SYNC_PREFS, Context.MODE_PRIVATE)
+                .getString(SYNC_URI_KEY, null) == null) {
             Toast.makeText(requireActivity(), R.string.msg_sync_choose_file_first, Toast.LENGTH_LONG).show();
             return;
         }
-        Uri uri = Uri.parse(savedUri);
-        SlobHelper helper = SlobHelper.getInstance();
-        ThreadUtils.postOnBackgroundThread(() -> {
-            if (!helper.awaitInitialized(30000)) {
-                showToast(appContext, appContext.getString(R.string.msg_sync_failed));
-                return;
-            }
-            BlobDescriptorBackup.Content remote;
-            try (InputStream input = appContext.getContentResolver().openInputStream(uri)) {
-                if (input == null) throw new IOException("Could not read sync file");
-                String json = Utils.readStream(input, BACKUP_MAX_CHARS);
-                if (json.trim().isEmpty()) {
-                    remote = new BlobDescriptorBackup.Content(new java.util.ArrayList<>(),
-                            new java.util.ArrayList<>(), new java.util.ArrayList<>());
-                } else {
-                    remote = helper.readBackup(new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8)));
-                }
-            } catch (IOException | SecurityException e) {
-                Log.w(TAG, "Drive sync read failed", e);
-                showToast(appContext, appContext.getString(R.string.msg_sync_failed));
-                return;
-            }
-            ThreadUtils.postOnMainThread(() -> {
-                helper.applySyncContent(remote);
-                BlobDescriptorBackup.Content merged = helper.snapshotForSync();
-                ThreadUtils.postOnBackgroundThread(() -> {
-                    try (OutputStream output = appContext.getContentResolver().openOutputStream(uri, "wt")) {
-                        if (output == null) throw new IOException("Could not write sync file");
-                        helper.writeBackup(output, merged);
-                    } catch (IOException | SecurityException e) {
-                        Log.w(TAG, "Drive sync write failed", e);
-                        showToast(appContext, appContext.getString(R.string.msg_sync_failed));
-                        return;
-                    }
-                    prefs.edit().putLong("last_sync_at", System.currentTimeMillis()).apply();
-                    showToast(appContext, appContext.getString(R.string.msg_sync_complete));
-                });
-            });
-        });
+        SyncScheduler.syncNow(requireContext());
+        Toast.makeText(requireActivity(), R.string.msg_sync_queued, Toast.LENGTH_SHORT).show();
     }
 
     private void writeBackupTo(@NonNull Uri uri) {
