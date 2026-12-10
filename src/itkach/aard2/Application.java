@@ -25,6 +25,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicLong;
 
 import itkach.aard2.article.ArticleCollectionActivity;
 import itkach.aard2.dictionaries.DictionaryFolderManager;
@@ -99,27 +100,42 @@ public class Application extends android.app.Application {
     }
 
     private Future<?> currentLookupTask;
+    private String currentLookupQuery;
+    private final AtomicLong lookupGeneration = new AtomicLong();
 
-    public void lookupAsync(@NonNull String query) {
+    public synchronized void lookupAsync(@NonNull String query) {
+        long generation = lookupGeneration.incrementAndGet();
         if (currentLookupTask != null) {
             currentLookupTask.cancel(true);
-            ThreadUtils.postOnMainThread(() -> {
-                notifyLookupCanceled(query);
-            });
+            String canceledQuery = currentLookupQuery;
+            if (canceledQuery != null) {
+                ThreadUtils.postOnMainThread(() -> notifyLookupCanceled(canceledQuery));
+            }
             currentLookupTask = null;
         }
+        currentLookupQuery = query;
         notifyLookupStarted(query);
         if (query.isEmpty()) {
             setLookupResult("", Collections.emptyIterator());
+            currentLookupQuery = null;
             notifyLookupFinished(query);
             return;
         }
 
         currentLookupTask = ThreadUtils.postOnBackgroundThread(() -> {
             Iterator<DictionaryEntry> result = SlobHelper.getInstance().find(query);
-            if (Thread.currentThread().isInterrupted()) return;
+            if (Thread.currentThread().isInterrupted() || generation != lookupGeneration.get()) {
+                return;
+            }
             ThreadUtils.postOnMainThread(() -> {
+                // A cancelled lookup can finish after a newer one has started. Never let its
+                // queued result overwrite the current query's result list.
+                if (generation != lookupGeneration.get()) {
+                    return;
+                }
                 setLookupResult(query, result);
+                currentLookupTask = null;
+                currentLookupQuery = null;
                 notifyLookupFinished(query);
             });
         });
