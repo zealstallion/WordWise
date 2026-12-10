@@ -86,7 +86,7 @@ public class SettingsFragment extends Fragment {
                 }
             });
 
-    private static final String BACKUP_FILE_NAME = "oss-dict-backup.json";
+    private static final String BACKUP_FILE_NAME = "wordwise-backup.json";
     private static final int BACKUP_MAX_CHARS = 8 * 1024 * 1024;
 
     public final ActivityResultLauncher<String> backupExportChooser = registerForActivityResult(
