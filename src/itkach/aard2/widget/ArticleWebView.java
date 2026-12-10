@@ -223,8 +223,8 @@ public class ArticleWebView extends SearchableWebView {
                   list-style:none!important;
                   cursor:pointer!important;
                   color:var(--ww-accent)!important;
-                  font-size:1.24rem!important;
-                  font-weight:750!important;
+                  font-size:1em!important;
+                  font-weight:700!important;
                   line-height:1.35!important;
                   padding:.12em 0!important;
                   margin:0 0 .45em!important;
@@ -322,13 +322,18 @@ public class ArticleWebView extends SearchableWebView {
                   details.className = 'ww-section';
                   var summary = document.createElement('summary');
                   summary.textContent = label;
+                  var headingStyle = window.getComputedStyle(heading);
+                  summary.style.setProperty('font-size', headingStyle.fontSize, 'important');
+                  summary.style.setProperty('font-weight', headingStyle.fontWeight, 'important');
+                  summary.style.setProperty('line-height', headingStyle.lineHeight, 'important');
+                  summary.style.setProperty('letter-spacing', headingStyle.letterSpacing, 'important');
                   var content = document.createElement('div');
                   content.className = 'ww-section-content';
                   parent.insertBefore(details, heading);
                   details.appendChild(summary);
                   details.appendChild(content);
                   var node = heading.nextSibling;
-                  content.appendChild(heading);
+                  heading.remove();
                   while (node) {
                     var next = node.nextSibling;
                     var isNextHeading = node.nodeType === 1 && (/^H[1-6]$/.test(node.tagName)
