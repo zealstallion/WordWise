@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -20,7 +19,6 @@ import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModelProvider;
 
-
 import itkach.aard2.Application;
 import itkach.aard2.BaseListFragment;
 import itkach.aard2.MainActivity;
@@ -33,48 +31,35 @@ import itkach.aard2.utils.ClipboardUtils;
 
 public class LookupFragment extends BaseListFragment implements LookupListener, SearchView.OnQueryTextListener {
     private final static String TAG = LookupFragment.class.getSimpleName();
-
     private final Handler lookupHandler = new Handler(Looper.getMainLooper());
-    @Nullable
-    private Runnable scheduledLookup;
+    @Nullable private Runnable scheduledLookup;
     private SearchView searchView;
     private LookupResultAdapter listAdapter;
     private LookupViewModel viewModel;
 
-    @Override
-    protected int getEmptyIcon() {
-        return R.drawable.ic_search;
-    }
+    @Override protected int getEmptyIcon() { return R.drawable.ic_search; }
+    @Override protected CharSequence getEmptyText() { return ""; }
 
-    @Override
-    protected CharSequence getEmptyText() {
-        return "";
-    }
-
-    @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
+    @Override public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setHasOptionsMenu(true);
         viewModel = new ViewModelProvider(this).get(LookupViewModel.class);
-        Application app = (Application) requireActivity().getApplication();
-        app.addLookupListener(this);
+        ((Application) requireActivity().getApplication()).addLookupListener(this);
     }
 
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+    @Override public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         setBusy(false);
         listAdapter = new LookupResultAdapter(SlobHelper.getInstance().lastLookupResult);
         recyclerView.setAdapter(listAdapter);
     }
 
-    @Override
-    public void onResume() {
+    @Override public void onResume() {
         super.onResume();
         FragmentActivity activity = requireActivity();
         if (activity instanceof MainActivity) {
-            ((MainActivity)activity).requireActionBar().setTitle(null);
-            ((MainActivity)activity).requireActionBar().setSubtitle(R.string.subtitle_lookup);
+            ((MainActivity) activity).requireActionBar().setTitle(null);
+            ((MainActivity) activity).requireActionBar().setSubtitle(R.string.subtitle_lookup);
             if (AppPrefs.disableRandomLookup()) {
                 ((MainActivity) activity).hideFab();
             } else {
@@ -90,19 +75,29 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
                 });
             }
         }
+
+        // The article Activity can complete an external text-selection lookup while this
+        // screen is paused. Rebind the field and result snapshot on return without
+        // triggering another lookup or disturbing a query the user is actively editing.
+        if (searchView != null && !searchView.hasFocus()) {
+            String completedQuery = AppPrefs.getLastQuery();
+            if (!completedQuery.isEmpty()) {
+                searchView.setQuery(completedQuery, false);
+            }
+        }
+        if (listAdapter != null) {
+            listAdapter.refresh();
+            setBusy(false);
+        }
     }
 
-    @Override
-    public void onPause() {
+    @Override public void onPause() {
         FragmentActivity activity = requireActivity();
-        if (activity instanceof MainActivity) {
-            ((MainActivity) activity).hideFab();
-        }
+        if (activity instanceof MainActivity) ((MainActivity) activity).hideFab();
         super.onPause();
     }
 
-    @Override
-    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
+    @Override public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
         inflater.inflate(R.menu.lookup, menu);
         MenuItem lookupMenu = menu.findItem(R.id.action_lookup);
         View filterActionView = lookupMenu.getActionView();
@@ -113,24 +108,16 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
         searchView.setOnQueryTextListener(this);
         searchView.setOnCloseListener(() -> true);
         searchView.setSubmitButtonEnabled(false);
-        if (!AppPrefs.showKeyboarOnLookup()) {
-            searchView.clearFocus();
-        }
+        if (!AppPrefs.showKeyboarOnLookup()) searchView.clearFocus();
     }
 
-    @Override
-    public void onPrepareOptionsMenu(@NonNull Menu menu) {
+    @Override public void onPrepareOptionsMenu(@NonNull Menu menu) {
         super.onPrepareOptionsMenu(menu);
         FragmentActivity activity = requireActivity();
-        boolean focusRequested = activity instanceof MainActivity
-                && ((MainActivity) activity).consumeLookupFocusRequest();
-        String requestedQuery = activity instanceof MainActivity
-                ? ((MainActivity) activity).consumeLookupQuery() : null;
+        boolean focusRequested = activity instanceof MainActivity && ((MainActivity) activity).consumeLookupFocusRequest();
+        String requestedQuery = activity instanceof MainActivity ? ((MainActivity) activity).consumeLookupQuery() : null;
         if (requestedQuery != null) {
-            //Search intent: an explicit query wins over the clipboard and the last query
             searchView.setQuery(requestedQuery, false);
-            //Not viewModel.lookup(): it skips a query equal to the last one, and a launcher
-            //shortcut relaunches the activity with that same query but no results
             ((Application) activity.getApplication()).lookupAsync(requestedQuery);
             focusSearch();
             return;
@@ -140,117 +127,73 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
             if (clipboard != null && viewModel != null) {
                 searchView.setQuery(clipboard.toString(), false);
                 viewModel.lookup(clipboard.toString());
-                if (focusRequested) {
-                    focusSearch();
-                }
+                if (focusRequested) focusSearch();
                 return;
             }
         }
         if (focusRequested) {
-            //Launcher shortcut: start from an empty field instead of the last query. The
-            //query text listener clears the result list on its own.
             searchView.setQuery("", false);
             focusSearch();
             return;
         }
-       // String query = AppPrefs.getLastQuery();
-       // searchView.setQuery(query, false);
-       // if (viewModel != null) {
-       //     viewModel.lookupLastQuery();
-       // }
         searchView.setQuery(AppPrefs.getLastQuery(), false);
     }
 
-    /**
-     * Gives the search view focus and shows the keyboard, overriding both the activity's
-     * stateHidden soft input mode and the clearFocus() done when the "show keyboard on
-     * lookup" preference is off. Posted because the view is not laid out yet while the
-     * options menu is being built.
-     */
     private void focusSearch() {
         searchView.requestFocus();
         searchView.post(() -> {
             View focused = searchView.findFocus();
-            //The fragment can be detached by the time this runs, for instance when
-            //another tab is selected right after the shortcut launch
             Context context = getContext();
-            if (focused == null || context == null) {
-                return;
-            }
-            InputMethodManager inputMethodManager =
-                    (InputMethodManager) context.getSystemService(Context.INPUT_METHOD_SERVICE);
-            if (inputMethodManager != null) {
-                inputMethodManager.showSoftInput(focused, InputMethodManager.SHOW_IMPLICIT);
-            }
+            if (focused == null || context == null) return;
+            InputMethodManager inputMethodManager = (InputMethodManager) context.getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (inputMethodManager != null) inputMethodManager.showSoftInput(focused, InputMethodManager.SHOW_IMPLICIT);
         });
     }
 
-    @Override
-    public void onSaveInstanceState(@NonNull Bundle outState) {
+    @Override public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        if (searchView != null) {
-            String query = searchView.getQuery().toString();
-            outState.putString("lookupQuery", query);
-        }
+        if (searchView != null) outState.putString("lookupQuery", searchView.getQuery().toString());
     }
 
     private void setBusy(boolean busy) {
         if (!busy) {
             TextView emptyText = emptyView.findViewById(R.id.empty_text);
-            String msg = "";
-            String query = AppPrefs.getLastQuery();
-            if (!query.isEmpty()) {
-                msg = getString(R.string.lookup_nothing_found);
-            }
-            emptyText.setText(msg);
+            emptyText.setText(AppPrefs.getLastQuery().isEmpty() ? "" : getString(R.string.lookup_nothing_found));
         }
     }
 
-    @Override
-    public void onDestroy() {
+    @Override public void onDestroy() {
         listAdapter = null;
-        Application app = (Application) requireActivity().getApplication();
-        app.removeLookupListener(this);
+        ((Application) requireActivity().getApplication()).removeLookupListener(this);
         super.onDestroy();
     }
 
-    @Override
-    public void onLookupStarted(String query) {
-        if (isCurrentQuery(query)) {
-            setBusy(true);
-        }
+    @Override public void onLookupStarted(String query) {
+        if (isCurrentQuery(query)) setBusy(true);
     }
 
-    @Override
-    public void onLookupFinished(String query) {
+    @Override public void onLookupFinished(String query) {
         if (isCurrentQuery(query)) {
+            if (listAdapter != null) listAdapter.refresh();
             setBusy(false);
-        } else if (searchView != null && !searchView.hasFocus()
-                && query.equals(AppPrefs.getLastQuery())) {
-            // An external text-selection lookup may have completed while this activity
-            // was paused. Keep the visible query in sync when the user is not editing it.
+        } else if (searchView != null && !searchView.hasFocus() && query.equals(AppPrefs.getLastQuery())) {
             searchView.setQuery(query, false);
+            if (listAdapter != null) listAdapter.refresh();
+            setBusy(false);
         }
     }
 
-    @Override
-    public void onLookupCanceled(String query) {
-        if (isCurrentQuery(query)) {
-            setBusy(false);
-        }
+    @Override public void onLookupCanceled(String query) {
+        if (isCurrentQuery(query)) setBusy(false);
     }
 
     private boolean isCurrentQuery(String query) {
         return searchView != null && query.equals(searchView.getQuery().toString());
     }
 
-    @Override
-    public boolean onQueryTextSubmit(String query) {
-        return false;
-    }
+    @Override public boolean onQueryTextSubmit(String query) { return false; }
 
-    @Override
-    public boolean onQueryTextChange(String newText) {
+    @Override public boolean onQueryTextChange(String newText) {
         final String query = newText == null ? "" : newText;
         if (scheduledLookup != null) {
             lookupHandler.removeCallbacks(scheduledLookup);
@@ -259,9 +202,7 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
         if (!AppPrefs.getLastQuery().equals(query)) {
             scheduledLookup = () -> {
                 scheduledLookup = null;
-                if (!isAdded() || getView() == null || viewModel == null) {
-                    return;
-                }
+                if (!isAdded() || getView() == null || viewModel == null) return;
                 viewModel.lookup(query);
             };
             lookupHandler.postDelayed(scheduledLookup, 350);
@@ -269,8 +210,7 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
         return true;
     }
 
-    @Override
-    public void onDestroyView() {
+    @Override public void onDestroyView() {
         if (scheduledLookup != null) {
             lookupHandler.removeCallbacks(scheduledLookup);
             scheduledLookup = null;
