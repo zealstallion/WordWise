@@ -43,7 +43,6 @@
             android:background="?attr/colorSurfaceContainer"
             android:elevation="0dp"
             app:itemHorizontalTranslationEnabled="false"
-            app:itemActiveIndicatorColor="?attr/colorSecondaryContainer"
             app:labelVisibilityMode="labeled"
             app:menu="@menu/activity_main_navigation_actions" />
 
