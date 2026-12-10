@@ -331,7 +331,7 @@ public class BlobDescriptorList extends AbstractList<BlobDescriptor> {
         BlobDescriptor bd = this.list.remove(index);
         if (bd != null) {
             boolean removed = store.delete(bd.id);
-            if (removed && bd.id != null) SyncTombstones.record(syncCollection, bd.id);
+            if (bd.id != null) SyncTombstones.record(syncCollection, bd.id);
             Log.d(TAG, String.format("Item (%s) %s removed? %s", bd.key, bd.id, removed));
             if (removed) {
                 notifyDataSetChanged();
