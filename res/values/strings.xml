@@ -252,13 +252,19 @@
 
     <!-- Backup section -->
     <string name="setting_backup">Bookmarks &amp; History</string>
-    <string name="setting_backup_subtitle">Export to Google Drive or another file provider. Importing merges with what you already have.</string>
+    <string name="setting_backup_subtitle">Back up or import manually, or connect the same Google Drive file on your devices for bidirectional bookmark and history sync.</string>
     <string name="action_export">Export</string>
     <string name="action_import">Import</string>
     <string name="msg_backup_exported">Exported %1$d bookmarks, %2$d history entries</string>
     <string name="msg_backup_imported">Imported %1$d bookmarks, %2$d history entries</string>
     <string name="msg_backup_export_failed">Failed to write backup file</string>
     <string name="msg_backup_import_failed">Not a valid backup file</string>
+    <string name="action_create_sync_file">Create shared sync file</string>
+    <string name="action_connect_sync_file">Connect existing file</string>
+    <string name="action_sync_now">Sync now</string>
+    <string name="msg_sync_choose_file_first">Create or connect a shared sync file first</string>
+    <string name="msg_sync_complete">Bookmarks and history synced</string>
+    <string name="msg_sync_failed">Sync failed. Check the Drive file permission and try again.</string>
 
     <!-- About section -->
     <string name="setting_about_source">Source Code</string>
