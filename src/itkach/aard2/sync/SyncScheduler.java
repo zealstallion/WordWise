@@ -42,8 +42,6 @@ public final class SyncScheduler {
     public static void schedule(@NonNull Context context) {
         WorkManager.getInstance(context.getApplicationContext())
                 .cancelUniqueWork(DAILY_WORK);
-        WorkManager.getInstance(context.getApplicationContext())
-                .cancelUniquePeriodicWork(DAILY_WORK);
     }
 
     /** Start polling while the app is visible. Safe to call repeatedly. */
@@ -63,7 +61,6 @@ public final class SyncScheduler {
         WorkManager manager = WorkManager.getInstance(context.getApplicationContext());
         manager.cancelUniqueWork(NOW_WORK);
         manager.cancelUniqueWork(DAILY_WORK);
-        manager.cancelUniquePeriodicWork(DAILY_WORK);
     }
 
     public static void syncNow(@NonNull Context context) {
