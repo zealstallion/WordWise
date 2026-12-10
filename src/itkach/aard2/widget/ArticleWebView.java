@@ -154,7 +154,8 @@ public class ArticleWebView extends SearchableWebView {
                   text-decoration-thickness:1px;
                   text-underline-offset:.16em;
                 }
-                /* Audio controls and their punctuation must remain one unbroken inline unit. */
+                /* Wiktionary audio is a JavaScript link, not a native HTML audio element.
+                   Keep the link inline, but do not draw a pill/box around it. */
                 html.ww-light body a[onclick*="playAudio"],
                 html.ww-dark body a[onclick*="playAudio"],
                 html.ww-light body a[href$=".mp3" i],
@@ -182,14 +183,14 @@ public class ArticleWebView extends SearchableWebView {
                   word-wrap:normal!important;
                   vertical-align:middle!important;
                   flex:0 0 auto!important;
-                  padding:.25em .55em!important;
-                  border:1px solid var(--ww-line)!important;
-                  border-radius:999px!important;
-                  background:var(--ww-soft)!important;
+                  padding:0!important;
+                  border:0!important;
+                  border-radius:0!important;
+                  background:transparent!important;
                 }
-                /* Keep pronunciation audio controls out of Wiktionary's bordered table treatment. */
-                html.ww-light body table:has(audio),
-                html.ww-dark body table:has(audio) {
+                /* Wiktionary audio controls are playAudio links inside pronunciation tables. */
+                html.ww-light body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]),
+                html.ww-dark body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) {
                   display:inline-table!important;
                   width:auto!important;
                   max-width:100%!important;
@@ -198,12 +199,12 @@ public class ArticleWebView extends SearchableWebView {
                   border-collapse:separate!important;
                   background:transparent!important;
                 }
-                html.ww-light body table:has(audio) tr,
-                html.ww-dark body table:has(audio) tr,
-                html.ww-light body table:has(audio) td,
-                html.ww-dark body table:has(audio) td,
-                html.ww-light body table:has(audio) th,
-                html.ww-dark body table:has(audio) th {
+                html.ww-light body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) tr,
+                html.ww-dark body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) tr,
+                html.ww-light body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) td,
+                html.ww-dark body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) td,
+                html.ww-light body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) th,
+                html.ww-dark body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) th {
                   border:0!important;
                   background:transparent!important;
                   padding:0 .18em!important;
@@ -331,12 +332,13 @@ public class ArticleWebView extends SearchableWebView {
                 document.querySelectorAll(audioSelector).forEach(function (el) {
                   el.style.setProperty('display', 'inline-block', 'important');
                   var audioTable = el.closest('table');
-                  if (audioTable && (el.tagName === 'AUDIO' || audioTable.querySelector('audio'))) {
+                  if (audioTable && (el.tagName === 'AUDIO' || audioTable.querySelector('audio,a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".ogg" i],a[href$=".wav" i],a[href$=".spx" i]'))) {
                     audioTable.style.setProperty('display', 'inline-table', 'important');
                     audioTable.style.setProperty('width', 'auto', 'important');
                     audioTable.style.setProperty('max-width', '100%', 'important');
                     audioTable.style.setProperty('table-layout', 'auto', 'important');
                     audioTable.style.setProperty('border', '0', 'important');
+                    audioTable.style.setProperty('border-collapse', 'separate', 'important');
                     audioTable.style.setProperty('background', 'transparent', 'important');
                     audioTable.querySelectorAll('tr,td,th').forEach(function (cell) {
                       cell.style.setProperty('border', '0', 'important');
