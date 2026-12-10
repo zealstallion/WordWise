@@ -255,7 +255,7 @@
     <string name="setting_backup_subtitle">Choose the folder Syncthing shares on this device. Select the matching shared folder on every device; Syncthing transfers the sync file between them.</string>
     <string name="setting_backup_sync_never">Syncthing folder connected. WordWise checks the local sync file while the app is open.</string>
     <string name="setting_backup_sync_last">Syncthing folder connected. Last local merge: %1$s.</string>
-    <string name="setting_backup_sync_failed">WordWise couldn't read or update the local Syncthing folder. Check folder access and try again.</string>
+    <string name="setting_backup_sync_failed">WordWise couldn\'t read or update the local Syncthing folder. Check folder access and try again.</string>
     <string name="action_export">Export</string>
     <string name="action_import">Import</string>
     <string name="msg_backup_exported">Exported %1$d bookmarks, %2$d history entries</string>
@@ -266,9 +266,9 @@
     <string name="action_sync_now">Check for changes</string>
     <string name="msg_sync_checking">WordWise is checking its local sync file. Syncthing transfers changes between devices.</string>
     <string name="msg_sync_choose_folder_first">Choose the Syncthing-shared folder first</string>
-    <string name="msg_sync_folder_permission_failed">WordWise couldn't keep access to that folder. Please select it again.</string>
+    <string name="msg_sync_folder_permission_failed">WordWise couldn\'t keep access to that folder. Please select it again.</string>
     <string name="msg_sync_complete">Bookmarks and history merged with the local Syncthing file</string>
-    <string name="msg_sync_failed">Couldn't access the local Syncthing sync file. Check folder access.</string>
+    <string name="msg_sync_failed">Couldn\'t access the local Syncthing sync file. Check folder access.</string>
 
     <!-- About section -->
     <string name="setting_about_source">Source Code</string>
