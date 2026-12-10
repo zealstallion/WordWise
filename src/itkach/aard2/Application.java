@@ -32,6 +32,7 @@ import itkach.aard2.dictionary.DictionaryEntry;
 import itkach.aard2.lookup.LookupListener;
 import itkach.aard2.prefs.AppPrefs;
 import itkach.aard2.utils.RecentShortcuts;
+import itkach.aard2.sync.SyncScheduler;
 import itkach.aard2.utils.ThreadUtils;
 
 public class Application extends android.app.Application {
@@ -48,6 +49,7 @@ public class Application extends android.app.Application {
     public void onCreate() {
         instance = this;
         super.onCreate();
+        SyncScheduler.onAppOpened(this);
         registerActivityLifecycleCallbacks(new ArticleCollectionActivityController());
         try {
             Method setWebContentsDebuggingEnabledMethod = WebView.class.getMethod(
