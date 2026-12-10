@@ -172,22 +172,32 @@ public class ArticleWebView extends SearchableWebView {
                 html.ww-light body .audio-button, html.ww-dark body .audio-button,
                 html.ww-light body .sound, html.ww-dark body .sound,
                 html.ww-light body .sound-link, html.ww-dark body .sound-link,
-                html.ww-light body .dsl-sound, html.ww-dark body .dsl-sound,
-                html.ww-light body audio, html.ww-dark body audio {
-                  display:inline-block!important;
-                  width:max-content!important;
+                html.ww-light body .dsl-sound, html.ww-dark body .dsl-sound {
+                  display:inline!important;
+                  width:auto!important;
                   min-width:0!important;
-                  max-width:100%!important;
+                  max-width:none!important;
                   white-space:nowrap!important;
                   word-break:keep-all!important;
                   overflow-wrap:normal!important;
                   word-wrap:normal!important;
-                  vertical-align:middle!important;
-                  flex:0 0 auto!important;
+                  vertical-align:baseline!important;
                   padding:0!important;
                   border:0!important;
                   border-radius:0!important;
                   background:transparent!important;
+                }
+                html.ww-light body audio, html.ww-dark body audio {
+                  display:inline-block!important;
+                  width:min(100%, 240px)!important;
+                  min-width:0!important;
+                  max-width:100%!important;
+                  height:40px!important;
+                  padding:0!important;
+                  border:0!important;
+                  border-radius:0!important;
+                  background:transparent!important;
+                  vertical-align:middle!important;
                 }
                 /* Wiktionary audio controls are playAudio links inside pronunciation tables. */
                 html.ww-light body table:has(audio, a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]),
@@ -210,19 +220,6 @@ public class ArticleWebView extends SearchableWebView {
                   background:transparent!important;
                   padding:0 .18em!important;
                   vertical-align:middle!important;
-                }
-                html.ww-light body audio, html.ww-dark body audio {
-                  display:inline-block!important;
-                  width:300px!important;
-                  min-width:240px!important;
-                  max-width:calc(100vw - 40px)!important;
-                  height:54px!important;
-                  padding:0!important;
-                  border:0!important;
-                  border-radius:0!important;
-                  background:transparent!important;
-                  vertical-align:middle!important;
-                  white-space:nowrap!important;
                 }
                 html.ww-light body .audio *, html.ww-dark body .audio *,
                 html.ww-light body .audio-link *, html.ww-dark body .audio-link *,
@@ -331,7 +328,24 @@ public class ArticleWebView extends SearchableWebView {
               function normalizeAudioControls() {
                 var audioSelector = 'audio,a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".wav" i],a[href$=".ogg" i],a[href$=".spx" i],.audio,.audio-link,.audio-button,.sound,.sound-link,.dsl-sound,button[aria-label*="audio" i],button[title*="audio" i]';
                 document.querySelectorAll(audioSelector).forEach(function (el) {
-                  el.style.setProperty('display', 'inline-block', 'important');
+                  var isNativeAudio = el.tagName === 'AUDIO';
+                  el.style.setProperty('display', isNativeAudio ? 'inline-block' : 'inline', 'important');
+                  el.style.setProperty('width', isNativeAudio ? 'min(100%, 240px)' : 'auto', 'important');
+                  el.style.setProperty('min-width', '0', 'important');
+                  el.style.setProperty('max-width', '100%', 'important');
+                  var audioLabel = el.closest('span.audio,span.audio-link,span.audio-button,span.sound,span.sound-link,span.dsl-sound');
+                  if (!audioLabel && el.parentElement && el.parentElement.tagName === 'SPAN'
+                      && (el.parentElement.textContent || '').length <= 80) {
+                    audioLabel = el.parentElement;
+                  }
+                  if (audioLabel) {
+                    audioLabel.style.setProperty('display', 'inline', 'important');
+                    audioLabel.style.setProperty('white-space', 'nowrap', 'important');
+                    audioLabel.style.setProperty('word-break', 'keep-all', 'important');
+                    audioLabel.style.setProperty('overflow-wrap', 'normal', 'important');
+                    audioLabel.style.setProperty('width', 'auto', 'important');
+                    audioLabel.style.setProperty('max-width', 'none', 'important');
+                  }
                   var audioTable = el.closest('table');
                   if (audioTable && (el.tagName === 'AUDIO' || audioTable.querySelector('audio,a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".ogg" i],a[href$=".wav" i],a[href$=".spx" i]'))) {
                     audioTable.style.setProperty('display', 'inline-table', 'important');
@@ -348,11 +362,11 @@ public class ArticleWebView extends SearchableWebView {
                       cell.style.setProperty('vertical-align', 'middle', 'important');
                     });
                   }
-                  if (el.tagName === 'AUDIO') {
-                    el.style.setProperty('width', '320px', 'important');
-                    el.style.setProperty('min-width', '280px', 'important');
+                  if (isNativeAudio) {
+                    el.style.setProperty('width', 'min(100%, 240px)', 'important');
+                    el.style.setProperty('min-width', '0', 'important');
                     el.style.setProperty('max-width', '100%', 'important');
-                    el.style.setProperty('height', '54px', 'important');
+                    el.style.setProperty('height', '40px', 'important');
                     el.style.setProperty('padding', '0', 'important');
                     el.style.setProperty('border', '0', 'important');
                     el.style.setProperty('background', 'transparent', 'important');
