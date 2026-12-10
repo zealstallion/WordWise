@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- WordWise Parchment: visible paper tones, warm ink and restrained book-cover accents. -->
-    <color name="colorPrimary">#5C432B</color><color name="colorOnPrimary">#FFFFFF</color>
-    <color name="colorPrimaryContainer">#E8D4B7</color><color name="colorOnPrimaryContainer">#2A1B0D</color>
-    <color name="colorSecondary">#6D604F</color><color name="colorOnSecondary">#FFFFFF</color>
-    <color name="colorSecondaryContainer">#E9DECC</color><color name="colorOnSecondaryContainer">#251F16</color>
-    <color name="colorTertiary">#786042</color><color name="colorOnTertiary">#FFFFFF</color>
-    <color name="colorTertiaryContainer">#F0E0C2</color><color name="colorOnTertiaryContainer">#2D2112</color>
-    <color name="colorError">#BA1A1A</color><color name="colorOnError">#FFFFFF</color>
+    <!-- Neutral porcelain and graphite palette; deliberately avoids pure white/black. -->
+    <color name="colorPrimary">#52647A</color><color name="colorOnPrimary">#F8FAFC</color>
+    <color name="colorPrimaryContainer">#DCE5F0</color><color name="colorOnPrimaryContainer">#1D2A39</color>
+    <color name="colorSecondary">#596675</color><color name="colorOnSecondary">#F8FAFC</color>
+    <color name="colorSecondaryContainer">#E1E6EC</color><color name="colorOnSecondaryContainer">#202833</color>
+    <color name="colorTertiary">#5E6876</color><color name="colorOnTertiary">#F8FAFC</color>
+    <color name="colorTertiaryContainer">#E4E8EE</color><color name="colorOnTertiaryContainer">#252D38</color>
+    <color name="colorError">#BA1A1A</color><color name="colorOnError">#FFF8F7</color>
     <color name="colorErrorContainer">#F9DEDC</color><color name="colorOnErrorContainer">#410E0B</color>
-    <color name="colorBackground">#F4EBDD</color><color name="colorOnBackground">#30271D</color>
-    <color name="colorSurface">#F4EBDD</color><color name="colorOnSurface">#30271D</color>
-    <color name="colorSurfaceVariant">#E8DDCA</color><color name="colorOnSurfaceVariant">#5C4D3A</color>
-    <color name="colorSurfaceContainerLowest">#FFF9EF</color><color name="colorSurfaceContainerLow">#F0E6D5</color>
-    <color name="colorSurfaceContainer">#EADFCB</color><color name="colorSurfaceContainerHigh">#E3D6C0</color>
-    <color name="colorSurfaceContainerHighest">#DCCDB4</color>
-    <color name="colorOutline">#85745C</color><color name="colorOutlineVariant">#CDBDA2</color>
-    <color name="colorInverseSurface">#332A20</color><color name="colorInverseOnSurface">#F5EBDD</color>
-    <color name="colorInversePrimary">#E7C99B</color>
+    <color name="colorBackground">#F1F3F6</color><color name="colorOnBackground">#242A32</color>
+    <color name="colorSurface">#F5F6F8</color><color name="colorOnSurface">#242A32</color>
+    <color name="colorSurfaceVariant">#E5E9EF</color><color name="colorOnSurfaceVariant">#515C69</color>
+    <color name="colorSurfaceContainerLowest">#FAFBFC</color><color name="colorSurfaceContainerLow">#F0F2F5</color>
+    <color name="colorSurfaceContainer">#EAEDEF</color><color name="colorSurfaceContainerHigh">#E4E8ED</color>
+    <color name="colorSurfaceContainerHighest">#DDE2E8</color>
+    <color name="colorOutline">#737F8D</color><color name="colorOutlineVariant">#C8CFD8</color>
+    <color name="colorInverseSurface">#2D343E</color><color name="colorInverseOnSurface">#EEF1F5</color>
+    <color name="colorInversePrimary">#B8C9DE</color>
 </resources>
