@@ -187,6 +187,21 @@ public class ArticleWebView extends SearchableWebView {
                   border-radius:999px!important;
                   background:var(--ww-soft)!important;
                 }
+                /* Android WebView's native audio widget needs an explicit usable width.
+                   max-content can collapse it inside Wiktionary's nested table cells. */
+                html.ww-light body audio, html.ww-dark body audio {
+                  display:inline-block!important;
+                  width:320px!important;
+                  min-width:280px!important;
+                  max-width:100%!important;
+                  height:54px!important;
+                  padding:0!important;
+                  border:0!important;
+                  border-radius:0!important;
+                  background:transparent!important;
+                  vertical-align:middle!important;
+                  white-space:nowrap!important;
+                }
                 html.ww-light body .audio *, html.ww-dark body .audio *,
                 html.ww-light body .audio-link *, html.ww-dark body .audio-link *,
                 html.ww-light body .audio-button *, html.ww-dark body .audio-button *,
@@ -295,6 +310,15 @@ public class ArticleWebView extends SearchableWebView {
                 var audioSelector = 'a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".wav" i],a[href$=".ogg" i],a[href$=".spx" i],.audio,.audio-link,.audio-button,.sound,.sound-link,.dsl-sound,button[aria-label*="audio" i],button[title*="audio" i]';
                 document.querySelectorAll(audioSelector).forEach(function (el) {
                   el.style.setProperty('display', 'inline-block', 'important');
+                  if (el.tagName === 'AUDIO') {
+                    el.style.setProperty('width', '320px', 'important');
+                    el.style.setProperty('min-width', '280px', 'important');
+                    el.style.setProperty('max-width', '100%', 'important');
+                    el.style.setProperty('height', '54px', 'important');
+                    el.style.setProperty('padding', '0', 'important');
+                    el.style.setProperty('border', '0', 'important');
+                    el.style.setProperty('background', 'transparent', 'important');
+                  }
                   el.style.setProperty('white-space', 'nowrap', 'important');
                   el.style.setProperty('word-break', 'keep-all', 'important');
                   el.style.setProperty('overflow-wrap', 'normal', 'important');
