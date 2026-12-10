@@ -135,6 +135,8 @@ public class MainActivity extends AppCompatActivity implements NavigationBarView
 
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         bottomNavigationView.setOnItemSelectedListener(this);
+        // Keep selection understated; avoid the oversized default active-indicator pill.
+        bottomNavigationView.setItemActiveIndicatorEnabled(false);
         updateBottomNavLabelState();
         updateBookmarksTabState();
         updateHistoryTabState();

@@ -1,22 +1,8 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- Keep the complete mark inside Android's adaptive-icon safe zone. -->
-    <path
-        android:fillColor="#FF6F5233"
-        android:pathData="M26,32 C36,26 46,27 54,34 C62,27 72,26 82,32 L82,77 C71,72 62,74 54,81 C46,74 37,72 26,77 Z" />
-    <path
-        android:fillColor="#FFFFF8EA"
-        android:pathData="M30,35 C38,31 47,32 52,38 L52,75 C45,70 37,70 30,73 Z" />
-    <path
-        android:fillColor="#FFFFF8EA"
-        android:pathData="M56,38 C61,32 70,31 78,35 L78,73 C71,70 63,70 56,75 Z" />
-    <path
-        android:fillColor="#FFD5B987"
-        android:pathData="M53,38 L55,38 L55,77 L54,79 L53,77 Z" />
-    <path
-        android:fillColor="#FFB68D55"
-        android:pathData="M35,43 C40,41 45,42 48,45 L48,48 C44,45 40,45 35,47 Z M60,45 C64,42 69,41 74,43 L74,47 C69,45 64,45 60,48 Z" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Filled book mark with generous adaptive-icon safe-zone margins. -->
+    <path android:fillColor="#FF302E29" android:pathData="M20,28 C31,21 44,22 54,30 C64,22 77,21 88,28 L88,78 C76,73 64,75 54,84 C44,75 32,73 20,78 Z" />
+    <path android:fillColor="#FFFFFEFA" android:pathData="M25,32 C34,27 44,29 51,35 L51,76 C43,71 34,70 25,74 Z" />
+    <path android:fillColor="#FFFFFEFA" android:pathData="M57,35 C64,29 74,27 83,32 L83,74 C74,70 65,71 57,76 Z" />
+    <path android:fillColor="#FFB8B1A5" android:pathData="M53,34 L55,34 L55,79 L54,81 L53,79 Z" />
+    <path android:fillColor="#FF777168" android:pathData="M31,43 C37,40 43,41 47,44 L47,47 C42,44 37,44 31,47 Z M61,44 C65,41 71,40 77,43 L77,47 C71,44 66,44 61,47 Z M31,53 C37,50 43,51 47,54 L47,57 C42,54 37,54 31,57 Z M61,54 C65,51 71,50 77,53 L77,57 C71,54 66,54 61,57 Z" />
 </vector>

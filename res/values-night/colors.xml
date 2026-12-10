@@ -1,36 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Night parchment: warm charcoal surfaces with softened paper-colored text. -->
-    <color name="colorPrimary">#D9BC91</color>
-    <color name="colorOnPrimary">#3F2D16</color>
-    <color name="colorPrimaryContainer">#5B4327</color>
-    <color name="colorOnPrimaryContainer">#F4E1C2</color>
-    <color name="colorSecondary">#B7CBB5</color>
-    <color name="colorOnSecondary">#263629</color>
-    <color name="colorSecondaryContainer">#3D5141</color>
-    <color name="colorOnSecondaryContainer">#DCE8D9</color>
-    <color name="colorTertiary">#E0B9A4</color>
-    <color name="colorOnTertiary">#48291B</color>
-    <color name="colorTertiaryContainer">#654333</color>
-    <color name="colorOnTertiaryContainer">#F4DED2</color>
-    <color name="colorError">#FFB4AB</color>
-    <color name="colorOnError">#690005</color>
-    <color name="colorErrorContainer">#93000A</color>
-    <color name="colorOnErrorContainer">#FFDAD6</color>
-    <color name="colorBackground">#1B1915</color>
-    <color name="colorOnBackground">#EAE1D4</color>
-    <color name="colorSurface">#201D18</color>
-    <color name="colorOnSurface">#EAE1D4</color>
-    <color name="colorSurfaceVariant">#393329</color>
-    <color name="colorOnSurfaceVariant">#D0C4B4</color>
-    <color name="colorSurfaceContainerLowest">#171510</color>
-    <color name="colorSurfaceContainerLow">#24211B</color>
-    <color name="colorSurfaceContainer">#29251F</color>
-    <color name="colorSurfaceContainerHigh">#332E26</color>
-    <color name="colorSurfaceContainerHighest">#3D372E</color>
-    <color name="colorOutline">#9A8E7E</color>
-    <color name="colorOutlineVariant">#51493E</color>
-    <color name="colorInverseSurface">#EAE1D4</color>
-    <color name="colorInverseOnSurface">#332D25</color>
-    <color name="colorInversePrimary">#765735</color>
+    <!-- Dark Parchment: warm charcoal paper and softened ink. -->
+    <color name="colorPrimary">#D7D1C5</color><color name="colorOnPrimary">#302D27</color>
+    <color name="colorPrimaryContainer">#49453D</color><color name="colorOnPrimaryContainer">#F0ECE3</color>
+    <color name="colorSecondary">#CBC5B9</color><color name="colorOnSecondary">#302E28</color>
+    <color name="colorSecondaryContainer">#454239</color><color name="colorOnSecondaryContainer">#E8E3D9</color>
+    <color name="colorTertiary">#D2C4AC</color><color name="colorOnTertiary">#342D20</color>
+    <color name="colorTertiaryContainer">#4B4232</color><color name="colorOnTertiaryContainer">#EFE5D2</color>
+    <color name="colorError">#F2B8B5</color><color name="colorOnError">#601410</color>
+    <color name="colorErrorContainer">#8C1D18</color><color name="colorOnErrorContainer">#F9DEDC</color>
+    <color name="colorBackground">#191816</color><color name="colorOnBackground">#E8E4DB</color>
+    <color name="colorSurface">#191816</color><color name="colorOnSurface">#E8E4DB</color>
+    <color name="colorSurfaceVariant">#48453E</color><color name="colorOnSurfaceVariant">#C8C2B7</color>
+    <color name="colorSurfaceContainerLowest">#141310</color><color name="colorSurfaceContainerLow">#1E1D1A</color>
+    <color name="colorSurfaceContainer">#24231F</color><color name="colorSurfaceContainerHigh">#2D2B26</color>
+    <color name="colorSurfaceContainerHighest">#37352F</color>
+    <color name="colorOutline">#938D81</color><color name="colorOutlineVariant">#4B4841</color>
+    <color name="colorInverseSurface">#E8E4DB</color><color name="colorInverseOnSurface">#32312C</color>
+    <color name="colorInversePrimary">#625E56</color>
 </resources>
