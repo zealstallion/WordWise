@@ -110,7 +110,7 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
         // lives in the end-aligned ActionMenuView and can never be geometrically centered.
         ViewGroup oldParent = (ViewGroup) searchView.getParent();
         if (oldParent != null) oldParent.removeView(searchView);
-        lookupToolbar = ((MainActivity) requireActivity()).requireActionBar();
+        lookupToolbar = requireActivity().findViewById(R.id.toolbar);
         lookupMenu.setVisible(false);
         Toolbar.LayoutParams centeredParams = new Toolbar.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER);
