@@ -90,23 +90,35 @@ public class SettingsFragment extends Fragment {
 
     private static final String BACKUP_FILE_NAME = "wordwise-backup.json";
     private static final String SYNC_PREFS = "wordwise_sync";
-    private static final String SYNC_URI_KEY = "sync_document_uri";
+    private static final String SYNC_FOLDER_URI_KEY = "sync_folder_uri";
     private static final String SYNC_FILE_NAME = "wordwise-sync.json";
 
-    public final ActivityResultLauncher<String> syncCreateChooser = registerForActivityResult(
-            new ActivityResultContracts.CreateDocument("application/json"),
-            uri -> {
-                if (uri == null) return;
-                persistSyncUri(uri);
+    public final ActivityResultLauncher<Intent> syncFolderChooser = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result == null || result.getResultCode() != android.app.Activity.RESULT_OK
+                        || result.getData() == null || result.getData().getData() == null) return;
+                Intent data = result.getData();
+                Uri treeUri = data.getData();
+                int grantFlags = data.getFlags() & (Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                try {
+                    requireActivity().getContentResolver().takePersistableUriPermission(treeUri, grantFlags);
+                } catch (SecurityException e) {
+                    Toast.makeText(requireActivity(), R.string.msg_sync_folder_permission_failed,
+                            Toast.LENGTH_LONG).show();
+                    return;
+                }
+                requireActivity().getSharedPreferences(SYNC_PREFS, Context.MODE_PRIVATE).edit()
+                        .putString(SYNC_FOLDER_URI_KEY, treeUri.toString())
+                        .remove("sync_document_uri")
+                        .remove("last_sync_error")
+                        .apply();
+                SyncScheduler.onForeground(requireContext());
                 syncNow();
-            });
-
-    public final ActivityResultLauncher<String[]> syncOpenChooser = registerForActivityResult(
-            new ActivityResultContracts.OpenDocument(),
-            uri -> {
-                if (uri == null) return;
-                persistSyncUri(uri);
-                syncNow();
+                if (recyclerView != null && recyclerView.getAdapter() != null) {
+                    recyclerView.getAdapter().notifyDataSetChanged();
+                }
             });
     private static final int BACKUP_MAX_CHARS = 8 * 1024 * 1024;
 
@@ -261,42 +273,28 @@ public class SettingsFragment extends Fragment {
     }
 
 
-    /** Creates a shared JSON sync document in Google Drive or another document provider. */
-    public void createSyncFile() {
-        try { syncCreateChooser.launch(SYNC_FILE_NAME); }
-        catch (ActivityNotFoundException e) {
-            Toast.makeText(requireActivity(), R.string.msg_no_activity_to_get_content, Toast.LENGTH_LONG).show();
-        }
-    }
-
-    /** Connects this device to an existing shared sync document. */
-    public void connectSyncFile() {
-        try { syncOpenChooser.launch(new String[]{"application/json", "text/plain", "*/*"}); }
-        catch (ActivityNotFoundException e) {
-            Toast.makeText(requireActivity(), R.string.msg_no_activity_to_get_content, Toast.LENGTH_LONG).show();
-        }
-    }
-
-    private void persistSyncUri(@NonNull Uri uri) {
+    /** Selects the local folder that Syncthing shares with the other devices. */
+    public void selectSyncthingFolder() {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
         try {
-            requireActivity().getContentResolver().takePersistableUriPermission(uri,
-                    Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-        } catch (SecurityException ignored) { /* Some providers return already-persisted grants. */ }
-        requireActivity().getSharedPreferences(SYNC_PREFS, Context.MODE_PRIVATE).edit()
-                .putString(SYNC_URI_KEY, uri.toString()).apply();
-        // If the app is already visible, begin the foreground sync loop immediately.
-        SyncScheduler.onForeground(requireContext());
+            syncFolderChooser.launch(intent);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(requireActivity(), R.string.msg_no_activity_to_select_folder,
+                    Toast.LENGTH_LONG).show();
+        }
     }
 
-    /** Queues a conflict-aware sync; WorkManager retries when Drive is temporarily unavailable. */
+    /** Checks the local Syncthing folder and merges its WordWise data. */
     public void syncNow() {
         if (requireContext().getSharedPreferences(SYNC_PREFS, Context.MODE_PRIVATE)
-                .getString(SYNC_URI_KEY, null) == null) {
-            Toast.makeText(requireActivity(), R.string.msg_sync_choose_file_first, Toast.LENGTH_LONG).show();
+                .getString(SYNC_FOLDER_URI_KEY, null) == null) {
+            Toast.makeText(requireActivity(), R.string.msg_sync_choose_folder_first, Toast.LENGTH_LONG).show();
             return;
         }
         SyncScheduler.syncNow(requireContext());
-        Toast.makeText(requireActivity(), R.string.msg_sync_queued, Toast.LENGTH_SHORT).show();
+        Toast.makeText(requireActivity(), R.string.msg_sync_checking, Toast.LENGTH_SHORT).show();
     }
 
     private void writeBackupTo(@NonNull Uri uri) {
