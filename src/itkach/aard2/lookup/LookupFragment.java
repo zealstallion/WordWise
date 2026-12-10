@@ -109,6 +109,7 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
         searchView = filterActionView.findViewById(R.id.search);
         searchView.setQueryHint(lookupMenu.getTitle());
         searchView.setIconified(false);
+        searchView.setMaxWidth(Integer.MAX_VALUE);
         searchView.setOnQueryTextListener(this);
         searchView.setOnCloseListener(() -> true);
         searchView.setSubmitButtonEnabled(false);
@@ -215,17 +216,32 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
 
     @Override
     public void onLookupStarted(String query) {
-        setBusy(true);
+        if (isCurrentQuery(query)) {
+            setBusy(true);
+        }
     }
 
     @Override
     public void onLookupFinished(String query) {
-        setBusy(false);
+        if (isCurrentQuery(query)) {
+            setBusy(false);
+        } else if (searchView != null && !searchView.hasFocus()
+                && query.equals(AppPrefs.getLastQuery())) {
+            // An external text-selection lookup may have completed while this activity
+            // was paused. Keep the visible query in sync when the user is not editing it.
+            searchView.setQuery(query, false);
+        }
     }
 
     @Override
     public void onLookupCanceled(String query) {
-        setBusy(false);
+        if (isCurrentQuery(query)) {
+            setBusy(false);
+        }
+    }
+
+    private boolean isCurrentQuery(String query) {
+        return searchView != null && query.equals(searchView.getQuery().toString());
     }
 
     @Override
