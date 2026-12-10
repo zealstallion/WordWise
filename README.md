@@ -1,7 +1,7 @@
 # WordWise for Android
 
 WordWise is an open-source offline dictionary for Android, maintained as a fork of
-[WordWise](https://github.com/Akylas/WordWise), which builds on
+[OSS-Dict](https://github.com/Akylas/OSS-Dict), which builds on
 [Aard 2 for Android](https://github.com/itkach/aard2-android).
 
 It supports SLOB, MDict, StarDict and DSL dictionaries, with local bookmarks,
@@ -9,7 +9,7 @@ history, folders and notes. WordWise keeps the original project's GPL-3.0
 licence and required attribution.
 
    
-<h2 align="center">WordWise is free and open source</h2>
+<h2 align="center">Support the upstream developers</h2>
 <p align="center">Please consider making a small donation to help fund the project. Developing an application, especially one that is open source and completely free, takes a lot of time and effort.
 <br>
 <br>
