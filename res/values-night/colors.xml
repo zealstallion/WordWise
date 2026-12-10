@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night parchment: warm charcoal surfaces with softened paper-colored text. -->
+    <color name="colorPrimary">#D9BC91</color>
+    <color name="colorOnPrimary">#3F2D16</color>
+    <color name="colorPrimaryContainer">#5B4327</color>
+    <color name="colorOnPrimaryContainer">#F4E1C2</color>
+    <color name="colorSecondary">#B7CBB5</color>
+    <color name="colorOnSecondary">#263629</color>
+    <color name="colorSecondaryContainer">#3D5141</color>
+    <color name="colorOnSecondaryContainer">#DCE8D9</color>
+    <color name="colorTertiary">#E0B9A4</color>
+    <color name="colorOnTertiary">#48291B</color>
+    <color name="colorTertiaryContainer">#654333</color>
+    <color name="colorOnTertiaryContainer">#F4DED2</color>
+    <color name="colorError">#FFB4AB</color>
+    <color name="colorOnError">#690005</color>
+    <color name="colorErrorContainer">#93000A</color>
+    <color name="colorOnErrorContainer">#FFDAD6</color>
+    <color name="colorBackground">#1B1915</color>
+    <color name="colorOnBackground">#EAE1D4</color>
+    <color name="colorSurface">#201D18</color>
+    <color name="colorOnSurface">#EAE1D4</color>
+    <color name="colorSurfaceVariant">#393329</color>
+    <color name="colorOnSurfaceVariant">#D0C4B4</color>
+    <color name="colorSurfaceContainerLowest">#171510</color>
+    <color name="colorSurfaceContainerLow">#24211B</color>
+    <color name="colorSurfaceContainer">#29251F</color>
+    <color name="colorSurfaceContainerHigh">#332E26</color>
+    <color name="colorSurfaceContainerHighest">#3D372E</color>
+    <color name="colorOutline">#9A8E7E</color>
+    <color name="colorOutlineVariant">#51493E</color>
+    <color name="colorInverseSurface">#EAE1D4</color>
+    <color name="colorInverseOnSurface">#332D25</color>
+    <color name="colorInversePrimary">#765735</color>
+</resources>
