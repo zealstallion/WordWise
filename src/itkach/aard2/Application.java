@@ -197,6 +197,7 @@ public class Application extends android.app.Application {
 
     public static class ArticleCollectionActivityController implements ActivityLifecycleCallbacks {
         List<ArticleCollectionActivity> activeActivities = new ArrayList<>();
+        private int startedActivityCount = 0;
 
         @Override
         public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {
@@ -214,6 +215,7 @@ public class Application extends android.app.Application {
 
         @Override
         public void onActivityStarted(@NonNull Activity activity) {
+            if (startedActivityCount++ == 0) SyncScheduler.onForeground(Application.this);
         }
 
         @Override
@@ -226,6 +228,8 @@ public class Application extends android.app.Application {
 
         @Override
         public void onActivityStopped(@NonNull Activity activity) {
+            startedActivityCount = Math.max(0, startedActivityCount - 1);
+            if (startedActivityCount == 0) SyncScheduler.onBackground(Application.this);
         }
 
         @Override
