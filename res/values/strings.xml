@@ -252,7 +252,10 @@
 
     <!-- Backup section -->
     <string name="setting_backup">Bookmarks &amp; History</string>
-    <string name="setting_backup_subtitle">Back up or import manually, or connect the same Google Drive file on your devices for bidirectional bookmark and history sync.</string>
+    <string name="setting_backup_subtitle">Back up or import manually. Connect the same cloud backup file on each device to enable automatic daily sync.</string>
+    <string name="setting_backup_sync_never">Automatic sync is enabled after you connect a shared file. Sync runs daily and when you open WordWise after a day away.</string>
+    <string name="setting_backup_sync_last">Automatic daily sync is on. Last successful sync: %1$s.</string>
+    <string name="setting_backup_sync_failed">Automatic daily sync is on, but the last sync failed. WordWise will retry when the file and network are available.</string>
     <string name="action_export">Export</string>
     <string name="action_import">Import</string>
     <string name="msg_backup_exported">Exported %1$d bookmarks, %2$d history entries</string>
@@ -262,6 +265,7 @@
     <string name="action_create_sync_file">Create shared sync file</string>
     <string name="action_connect_sync_file">Connect existing file</string>
     <string name="action_sync_now">Sync now</string>
+    <string name="msg_sync_queued">Sync queued. WordWise will retry if the cloud provider is unavailable.</string>
     <string name="msg_sync_choose_file_first">Create or connect a shared sync file first</string>
     <string name="msg_sync_complete">Bookmarks and history synced</string>
     <string name="msg_sync_failed">Sync failed. Check the Drive file permission and try again.</string>
