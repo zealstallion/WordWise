@@ -165,7 +165,8 @@ public class ArticleWebView extends SearchableWebView {
                    dictionary styles that use a background sprite for the original icon. */
                 html.ww-light body a[href*="playAudio"],
                 html.ww-dark body a[href*="playAudio"],
-                html.ww-light body a[href*="playAudio"], a[onclick*="playAudio"],
+                html.ww-light body a[href*="playAudio"],
+                html.ww-light body a[onclick*="playAudio"],
                 html.ww-dark body a[href*="playAudio"], a[onclick*="playAudio"] {
                   display:inline-flex!important;
                   align-items:center!important;
@@ -190,7 +191,8 @@ public class ArticleWebView extends SearchableWebView {
                 }
                 html.ww-light body a[href*="playAudio"]::before,
                 html.ww-dark body a[href*="playAudio"]::before,
-                html.ww-light body a[href*="playAudio"], a[onclick*="playAudio"]::before,
+                html.ww-light body a[href*="playAudio"]::before,
+                html.ww-light body a[onclick*="playAudio"]::before,
                 html.ww-dark body a[href*="playAudio"], a[onclick*="playAudio"]::before {
                   content:"▶";
                   display:block!important;
@@ -199,12 +201,15 @@ public class ArticleWebView extends SearchableWebView {
                 }
                 html.ww-light body a[href*="playAudio"] img,
                 html.ww-dark body a[href*="playAudio"] img,
-                html.ww-light body a[href*="playAudio"], a[onclick*="playAudio"] img,
+                html.ww-light body a[href*="playAudio"] img,
+                html.ww-light body a[onclick*="playAudio"] img,
                 html.ww-dark body a[href*="playAudio"], a[onclick*="playAudio"] img {
                   display:none!important;
                 }
-                html.ww-light body a[href*="playAudio"], a[onclick*="playAudio"],
-                html.ww-dark body a[href*="playAudio"], a[onclick*="playAudio"],
+                html.ww-light body a[href*="playAudio"],
+                html.ww-light body a[onclick*="playAudio"],
+                html.ww-dark body a[href*="playAudio"],
+                html.ww-dark body a[onclick*="playAudio"],
                 html.ww-light body a[href$=".mp3" i],
                 html.ww-dark body a[href$=".mp3" i],
                 html.ww-light body a[href$=".wav" i],
