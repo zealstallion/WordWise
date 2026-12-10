@@ -10,6 +10,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
+import androidx.documentfile.provider.DocumentFile;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -30,11 +31,11 @@ import itkach.aard2.descriptor.BlobDescriptor;
 import itkach.aard2.descriptor.BlobDescriptorBackup;
 import itkach.aard2.utils.Utils;
 
-/** Daily SAF sync. Every pass merges before writing and verifies the provider's saved copy. */
+/** Merges WordWise bookmarks and history with a JSON file in the local Syncthing-shared folder. */
 public final class SyncWorker extends Worker {
     private static final String TAG = "WordWiseSync";
     private static final String PREFS = "wordwise_sync";
-    private static final String URI_KEY = "sync_document_uri";
+    private static final String URI_KEY = "sync_folder_uri";
     private static final int MAX_CHARS = 8 * 1024 * 1024;
     private static final Object PROCESS_LOCK = new Object();
 
@@ -48,7 +49,21 @@ public final class SyncWorker extends Worker {
             SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             String value = prefs.getString(URI_KEY, null);
             if (value == null) return Result.success();
-            Uri uri = Uri.parse(value);
+            Uri folderUri = Uri.parse(value);
+            DocumentFile folder = DocumentFile.fromTreeUri(context, folderUri);
+            if (folder == null || !folder.isDirectory() || !folder.canRead() || !folder.canWrite()) {
+                prefs.edit().putString("last_sync_error", "folder_unavailable").apply();
+                return Result.retry();
+            }
+            DocumentFile syncFile = folder.findFile("wordwise-sync.json");
+            if (syncFile == null) {
+                syncFile = folder.createFile("application/json", "wordwise-sync.json");
+                if (syncFile == null) {
+                    prefs.edit().putString("last_sync_error", "file_create_failed").apply();
+                    return Result.retry();
+                }
+            }
+            Uri uri = syncFile.getUri();
             SlobHelper helper = SlobHelper.getInstance();
             if (!helper.awaitInitialized(30000)) return Result.retry();
 
