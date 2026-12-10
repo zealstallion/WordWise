@@ -154,26 +154,34 @@ public class ArticleWebView extends SearchableWebView {
                   text-decoration-thickness:1px;
                   text-underline-offset:.16em;
                 }
-                /* Keep compact dictionary audio controls from inheriting narrow text wrapping. */
+                /* Audio controls and their punctuation must remain one unbroken inline unit. */
+                html.ww-light body a[onclick*="playAudio"],
+                html.ww-dark body a[onclick*="playAudio"],
+                html.ww-light body a[href$=".mp3" i],
+                html.ww-dark body a[href$=".mp3" i],
+                html.ww-light body a[href$=".wav" i],
+                html.ww-dark body a[href$=".wav" i],
+                html.ww-light body a[href$=".ogg" i],
+                html.ww-dark body a[href$=".ogg" i],
+                html.ww-light body a[href$=".spx" i],
+                html.ww-dark body a[href$=".spx" i],
                 html.ww-light body .audio, html.ww-dark body .audio,
                 html.ww-light body .audio-link, html.ww-dark body .audio-link,
                 html.ww-light body .audio-button, html.ww-dark body .audio-button,
                 html.ww-light body .sound, html.ww-dark body .sound,
                 html.ww-light body .sound-link, html.ww-dark body .sound-link,
-                html.ww-light body a[onclick*="playAudio"],
-                html.ww-dark body a[onclick*="playAudio"],
-                html.ww-light body button[onclick*="playAudio"],
-                html.ww-dark body button[onclick*="playAudio"] {
-                  display:inline-flex!important;
-                  align-items:center!important;
-                  justify-content:center!important;
-                  width:auto!important;
-                  min-width:2.5em!important;
+                html.ww-light body .dsl-sound, html.ww-dark body .dsl-sound,
+                html.ww-light body audio, html.ww-dark body audio {
+                  display:inline-block!important;
+                  width:max-content!important;
+                  min-width:0!important;
                   max-width:100%!important;
                   white-space:nowrap!important;
-                  word-break:normal!important;
+                  word-break:keep-all!important;
                   overflow-wrap:normal!important;
+                  word-wrap:normal!important;
                   vertical-align:middle!important;
+                  flex:0 0 auto!important;
                   padding:.25em .55em!important;
                   border:1px solid var(--ww-line)!important;
                   border-radius:999px!important;
@@ -184,11 +192,58 @@ public class ArticleWebView extends SearchableWebView {
                 html.ww-light body .audio-button *, html.ww-dark body .audio-button *,
                 html.ww-light body .sound *, html.ww-dark body .sound *,
                 html.ww-light body .sound-link *, html.ww-dark body .sound-link *,
+                html.ww-light body .dsl-sound *, html.ww-dark body .dsl-sound *,
                 html.ww-light body a[onclick*="playAudio"] *,
-                html.ww-dark body a[onclick*="playAudio"] * {
+                html.ww-dark body a[onclick*="playAudio"] *,
+                html.ww-light body a[href$=".mp3" i] *,
+                html.ww-dark body a[href$=".mp3" i] *,
+                html.ww-light body a[href$=".wav" i] *,
+                html.ww-dark body a[href$=".wav" i] *,
+                html.ww-light body a[href$=".ogg" i] *,
+                html.ww-dark body a[href$=".ogg" i] *,
+                html.ww-light body a[href$=".spx" i] *,
+                html.ww-dark body a[href$=".spx" i] * {
                   white-space:nowrap!important;
-                  word-break:normal!important;
+                  word-break:keep-all!important;
                   overflow-wrap:normal!important;
+                  word-wrap:normal!important;
+                }
+                html.ww-light body details.ww-section,
+                html.ww-dark body details.ww-section {
+                  margin:1.05em 0!important;
+                  padding:0!important;
+                  border:0!important;
+                  background:transparent!important;
+                }
+                html.ww-light body details.ww-section > summary,
+                html.ww-dark body details.ww-section > summary {
+                  display:flex!important;
+                  align-items:center!important;
+                  gap:.55em!important;
+                  list-style:none!important;
+                  cursor:pointer!important;
+                  color:var(--ww-accent)!important;
+                  font-size:1.24rem!important;
+                  font-weight:750!important;
+                  line-height:1.35!important;
+                  padding:.12em 0!important;
+                  margin:0 0 .45em!important;
+                  border:0!important;
+                  background:transparent!important;
+                }
+                html.ww-light body details.ww-section > summary::-webkit-details-marker,
+                html.ww-dark body details.ww-section > summary::-webkit-details-marker { display:none!important; }
+                html.ww-light body details.ww-section > summary::before,
+                html.ww-dark body details.ww-section > summary::before {
+                  content:"▶";
+                  display:inline-block;
+                  color:var(--ww-accent)!important;
+                  font-size:.78em!important;
+                  transition:transform .16s ease;
+                }
+                html.ww-light body details.ww-section[open] > summary::before,
+                html.ww-dark body details.ww-section[open] > summary::before {
+                  transform:rotate(90deg);
                 }
                 html.ww-light body .pos, html.ww-light body .part-of-speech,
                 html.ww-light body .partOfSpeech, html.ww-light body dt,
@@ -235,6 +290,58 @@ public class ArticleWebView extends SearchableWebView {
                 ::selection { background:var(--ww-accent); color:var(--ww-paper); }
               `;
               (document.head || root).appendChild(style);
+
+              function normalizeAudioControls() {
+                var audioSelector = 'a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".wav" i],a[href$=".ogg" i],a[href$=".spx" i],.audio,.audio-link,.audio-button,.sound,.sound-link,.dsl-sound,button[aria-label*="audio" i],button[title*="audio" i]';
+                document.querySelectorAll(audioSelector).forEach(function (el) {
+                  el.style.setProperty('display', 'inline-block', 'important');
+                  el.style.setProperty('white-space', 'nowrap', 'important');
+                  el.style.setProperty('word-break', 'keep-all', 'important');
+                  el.style.setProperty('overflow-wrap', 'normal', 'important');
+                  el.style.setProperty('word-wrap', 'normal', 'important');
+                  el.querySelectorAll('*').forEach(function (child) {
+                    child.style.setProperty('white-space', 'nowrap', 'important');
+                    child.style.setProperty('word-break', 'keep-all', 'important');
+                    child.style.setProperty('overflow-wrap', 'normal', 'important');
+                  });
+                });
+              }
+
+              function collapseNamedSections() {
+                var names = /^(etymology|pronunciation)$/i;
+                var candidates = Array.from(document.body.querySelectorAll('h1,h2,h3,h4,h5,h6,p,div,dt,strong,b'));
+                candidates.forEach(function (heading) {
+                  if (!heading.parentNode || heading.closest('details.ww-section')) return;
+                  var label = (heading.textContent || '').replace(/[：:▼▶►▾▸]+$/g, '').trim();
+                  if (!names.test(label)) return;
+                  if (heading.children.length && Array.from(heading.children).some(function (child) {
+                    return !/^(SPAN|B|STRONG|I|EM)$/.test(child.tagName);
+                  })) return;
+                  var parent = heading.parentNode;
+                  var details = document.createElement('details');
+                  details.className = 'ww-section';
+                  var summary = document.createElement('summary');
+                  summary.textContent = label;
+                  var content = document.createElement('div');
+                  content.className = 'ww-section-content';
+                  parent.insertBefore(details, heading);
+                  details.appendChild(summary);
+                  details.appendChild(content);
+                  var node = heading.nextSibling;
+                  content.appendChild(heading);
+                  while (node) {
+                    var next = node.nextSibling;
+                    var isNextHeading = node.nodeType === 1 && (/^H[1-6]$/.test(node.tagName)
+                      || (node.matches('p,div,dt') && names.test((node.textContent || '').trim())));
+                    if (isNextHeading) break;
+                    content.appendChild(node);
+                    node = next;
+                  }
+                });
+              }
+
+              normalizeAudioControls();
+              collapseNamedSections();
 
               function clearDictionaryPaint(element) {
                 if (!element || element.nodeType !== 1 || !element.style) return;
