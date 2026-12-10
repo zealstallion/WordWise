@@ -260,13 +260,13 @@ public final class SlobHelper {
         deletedBookmarks.addAll(remote.deletedBookmarks);
         Set<String> deletedHistory = new HashSet<>(local.deletedHistory);
         deletedHistory.addAll(remote.deletedHistory);
+        SyncTombstones.replace("bookmarks", deletedBookmarks);
+        SyncTombstones.replace("history", deletedHistory);
         bookmarks.replaceFromSync(mergeSyncList(local.bookmarks, remote.bookmarks, deletedBookmarks));
         history.replaceFromSync(mergeSyncList(local.history, remote.history, deletedHistory));
         Set<String> folders = new HashSet<>(local.folders);
         folders.addAll(remote.folders);
         BookmarkFolderPrefs.addAll(folders);
-        SyncTombstones.replace("bookmarks", deletedBookmarks);
-        SyncTombstones.replace("history", deletedHistory);
     }
 
     private List<BlobDescriptor> mergeSyncList(List<BlobDescriptor> local, List<BlobDescriptor> remote,
