@@ -16,6 +16,7 @@ import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.text.format.DateUtils;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -622,6 +623,22 @@ public class SettingsListAdapter extends RecyclerView.Adapter<SettingsListAdapte
         MaterialButton createSyncBtn = view.findViewById(R.id.create_sync_button);
         MaterialButton connectSyncBtn = view.findViewById(R.id.connect_sync_button);
         MaterialButton syncNowBtn = view.findViewById(R.id.sync_now_button);
+        MaterialTextView subtitle = view.findViewById(R.id.subtitle);
+        SharedPreferences syncPrefs = context.getSharedPreferences("wordwise_sync", Activity.MODE_PRIVATE);
+        boolean connected = syncPrefs.getString("sync_document_uri", null) != null;
+        long lastSync = syncPrefs.getLong("last_sync_at", 0L);
+        boolean failed = syncPrefs.contains("last_sync_error");
+        if (!connected) {
+            subtitle.setText(R.string.setting_backup_subtitle);
+        } else if (failed) {
+            subtitle.setText(R.string.setting_backup_sync_failed);
+        } else if (lastSync > 0L) {
+            CharSequence relative = DateUtils.getRelativeTimeSpanString(lastSync,
+                    System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS);
+            subtitle.setText(context.getString(R.string.setting_backup_sync_last, relative));
+        } else {
+            subtitle.setText(R.string.setting_backup_sync_never);
+        }
 
         exportBtn.setOnClickListener(v -> {
             if (fragment instanceof SettingsFragment) {
