@@ -119,7 +119,7 @@ public class MainActivity extends AppCompatActivity implements NavigationBarView
 
 
     /** Keeps the edge-to-edge system bars on exactly the same surface as the app chrome. */
-    private void applyParchmentSystemBars() {
+    private void applyMaterialSystemBars() {
         int surface = MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface, android.graphics.Color.WHITE);
         getWindow().getDecorView().setBackgroundColor(surface);
         getWindow().setStatusBarColor(surface);
@@ -146,7 +146,7 @@ public class MainActivity extends AppCompatActivity implements NavigationBarView
         Utils.updateNightMode();
         setContentView(R.layout.activity_main);
         setSupportActionBar(findViewById(R.id.toolbar));
-        applyParchmentSystemBars();
+        applyMaterialSystemBars();
 
         appSectionsPagerAdapter = new AppSectionsPagerAdapter(getSupportFragmentManager(), AppPrefs.disableBookmarks(), AppPrefs.disableHistory());
 
