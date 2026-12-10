@@ -3,6 +3,8 @@ package itkach.aard2.lookup;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -18,8 +20,6 @@ import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.ViewModelProvider;
 
-import java.util.Timer;
-import java.util.TimerTask;
 
 import itkach.aard2.Application;
 import itkach.aard2.BaseListFragment;
@@ -34,7 +34,9 @@ import itkach.aard2.utils.ClipboardUtils;
 public class LookupFragment extends BaseListFragment implements LookupListener, SearchView.OnQueryTextListener {
     private final static String TAG = LookupFragment.class.getSimpleName();
 
-    private Timer timer;
+    private final Handler lookupHandler = new Handler(Looper.getMainLooper());
+    @Nullable
+    private Runnable scheduledLookup;
     private SearchView searchView;
     private LookupResultAdapter listAdapter;
     private LookupViewModel viewModel;
@@ -101,7 +103,6 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
 
     @Override
     public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
-        timer = new Timer();
         inflater.inflate(R.menu.lookup, menu);
         MenuItem lookupMenu = menu.findItem(R.id.action_lookup);
         View filterActionView = lookupMenu.getActionView();
@@ -232,28 +233,33 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
         return false;
     }
 
-    TimerTask scheduledLookup = null;
     @Override
     public boolean onQueryTextChange(String newText) {
-//        Log.d(TAG, "new query text: " + newText);
-        TimerTask doLookup = new TimerTask() {
-            @Override
-            public void run() {
-                final String query = searchView.getQuery().toString();
-                if (viewModel != null) {
-                    viewModel.lookup(query);
-                }
-                scheduledLookup = null;
-            }
-        };
-        final String query = searchView.getQuery().toString();
+        final String query = newText == null ? "" : newText;
+        if (scheduledLookup != null) {
+            lookupHandler.removeCallbacks(scheduledLookup);
+            scheduledLookup = null;
+        }
         if (!AppPrefs.getLastQuery().equals(query)) {
-            if (scheduledLookup != null) {
-                scheduledLookup.cancel();
-            }
-            scheduledLookup = doLookup;
-            timer.schedule(doLookup, 500);
+            scheduledLookup = () -> {
+                scheduledLookup = null;
+                if (!isAdded() || getView() == null || viewModel == null) {
+                    return;
+                }
+                viewModel.lookup(query);
+            };
+            lookupHandler.postDelayed(scheduledLookup, 350);
         }
         return true;
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (scheduledLookup != null) {
+            lookupHandler.removeCallbacks(scheduledLookup);
+            scheduledLookup = null;
+        }
+        searchView = null;
+        super.onDestroyView();
     }
 }
