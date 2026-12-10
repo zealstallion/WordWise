@@ -154,6 +154,42 @@ public class ArticleWebView extends SearchableWebView {
                   text-decoration-thickness:1px;
                   text-underline-offset:.16em;
                 }
+                /* Keep compact dictionary audio controls from inheriting narrow text wrapping. */
+                html.ww-light body .audio, html.ww-dark body .audio,
+                html.ww-light body .audio-link, html.ww-dark body .audio-link,
+                html.ww-light body .audio-button, html.ww-dark body .audio-button,
+                html.ww-light body .sound, html.ww-dark body .sound,
+                html.ww-light body .sound-link, html.ww-dark body .sound-link,
+                html.ww-light body a[onclick*="playAudio"],
+                html.ww-dark body a[onclick*="playAudio"],
+                html.ww-light body button[onclick*="playAudio"],
+                html.ww-dark body button[onclick*="playAudio"] {
+                  display:inline-flex!important;
+                  align-items:center!important;
+                  justify-content:center!important;
+                  width:auto!important;
+                  min-width:2.5em!important;
+                  max-width:100%!important;
+                  white-space:nowrap!important;
+                  word-break:normal!important;
+                  overflow-wrap:normal!important;
+                  vertical-align:middle!important;
+                  padding:.25em .55em!important;
+                  border:1px solid var(--ww-line)!important;
+                  border-radius:999px!important;
+                  background:var(--ww-soft)!important;
+                }
+                html.ww-light body .audio *, html.ww-dark body .audio *,
+                html.ww-light body .audio-link *, html.ww-dark body .audio-link *,
+                html.ww-light body .audio-button *, html.ww-dark body .audio-button *,
+                html.ww-light body .sound *, html.ww-dark body .sound *,
+                html.ww-light body .sound-link *, html.ww-dark body .sound-link *,
+                html.ww-light body a[onclick*="playAudio"] *,
+                html.ww-dark body a[onclick*="playAudio"] * {
+                  white-space:nowrap!important;
+                  word-break:normal!important;
+                  overflow-wrap:normal!important;
+                }
                 html.ww-light body .pos, html.ww-light body .part-of-speech,
                 html.ww-light body .partOfSpeech, html.ww-light body dt,
                 html.ww-dark body .pos, html.ww-dark body .part-of-speech,
