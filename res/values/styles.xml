@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppThemeOverlay" parent="Theme.Material3.Light.NoActionBar">
-        <item name="android:statusBarColor">#99000000</item>
-        <item name="android:navigationBarColor">#99000000</item>
+    <style name="AppThemeOverlay" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/colorSurface</item>
+        <item name="android:colorAccent">@color/colorPrimary</item>
     </style>
 
     <style name="AppTheme" parent="AppThemeOverlay">
@@ -14,8 +16,7 @@
     </style>
 
     <style name="Widget.AppTheme.CardView.ListItem" parent="Widget.Material3.CardView.Filled">
-        <item name="cardCornerRadius">24dp</item>
-        <!-- Fix margin issue -->
+        <item name="cardCornerRadius">20dp</item>
         <item name="android:layout_marginTop">4dp</item>
         <item name="android:layout_marginBottom">4dp</item>
         <item name="android:layout_marginStart">8dp</item>
