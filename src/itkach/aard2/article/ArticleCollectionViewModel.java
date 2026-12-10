@@ -153,9 +153,11 @@ public class ArticleCollectionViewModel extends AndroidViewModel {
     @NonNull
     private BlobListWrapper createFromIntent(@NonNull Intent intent) {
         String lookupKey = intent.getStringExtra(Intent.EXTRA_TEXT);
-        if (Objects.equals(intent.getAction(), Intent.ACTION_PROCESS_TEXT)) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                lookupKey = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT).toString();
+        if (Objects.equals(intent.getAction(), Intent.ACTION_PROCESS_TEXT)
+                && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            CharSequence selectedText = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT);
+            if (!TextUtils.isEmpty(selectedText)) {
+                lookupKey = selectedText.toString();
             }
         }
         if (lookupKey == null) {
@@ -173,7 +175,7 @@ public class ArticleCollectionViewModel extends AndroidViewModel {
                 if (length > 0) {
                     lookupKey = segments.get(length - 1);
                 }
-                if (lookupKey.equals("Special:Search")) {
+                if ("Special:Search".equals(lookupKey)) {
                     lookupKey = uri.getQueryParameter("search");
                 }
                 String slobUri = Utils.wikipediaToSlobUri(uri);
@@ -187,6 +189,7 @@ public class ArticleCollectionViewModel extends AndroidViewModel {
                 }
             }
         }
+        lookupKey = lookupKey == null ? null : lookupKey.trim();
         if (TextUtils.isEmpty(lookupKey)) {
             String msg = application.getString(R.string.article_collection_nothing_to_lookup);
             throw new RuntimeException(msg);
