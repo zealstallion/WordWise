@@ -17,7 +17,6 @@
         <item name="colorOnError">@color/colorOnError</item>
         <item name="colorErrorContainer">@color/colorErrorContainer</item>
         <item name="colorOnErrorContainer">@color/colorOnErrorContainer</item>
-        <item name="colorBackground">@color/colorBackground</item>
         <item name="colorOnBackground">@color/colorOnBackground</item>
         <item name="colorSurface">@color/colorSurface</item>
         <item name="colorOnSurface">@color/colorOnSurface</item>
@@ -30,10 +29,6 @@
         <item name="colorSurfaceContainerHighest">@color/colorSurfaceContainerHighest</item>
         <item name="colorOutline">@color/colorOutline</item>
         <item name="colorOutlineVariant">@color/colorOutlineVariant</item>
-        <item name="colorInverseSurface">@color/colorInverseSurface</item>
-        <item name="colorInverseOnSurface">@color/colorInverseOnSurface</item>
-        <item name="colorInversePrimary">@color/colorInversePrimary</item>
-        <item name="colorSurfaceTint">@color/colorPrimary</item>
         <item name="android:colorAccent">@color/colorPrimary</item>
         <item name="android:windowBackground">@color/colorSurface</item>
     </style>
