@@ -3,16 +3,20 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Folded-paper owl whose lower silhouette opens into a book. -->
-    <path android:fillColor="#FF315F68" android:pathData="M23,30 L18,17 L40,26 L54,20 L68,26 L90,17 L85,42 L88,62 L76,78 L54,88 L32,78 L20,62 Z" />
-    <path android:fillColor="#FF78B9B0" android:pathData="M23,30 L40,26 L54,20 L54,56 L34,65 L20,52 Z" />
-    <path android:fillColor="#FFB6D9CF" android:pathData="M85,30 L68,26 L54,20 L54,56 L74,65 L88,52 Z" />
-    <path android:fillColor="#FF234A55" android:pathData="M23,30 L18,17 L40,26 L34,43 Z M85,30 L90,17 L68,26 L74,43 Z" />
-    <path android:fillColor="#FFFFD18A" android:pathData="M34,44 C34,37 40,33 46,36 C51,39 51,47 46,51 C40,55 34,51 34,44 Z M62,44 C62,37 68,33 74,36 C79,39 79,47 74,51 C68,55 62,51 62,44 Z" />
-    <path android:fillColor="#FF18353D" android:pathData="M40,40 C43,40 45,42 45,45 C45,48 43,49 40,49 C37,49 36,47 36,44 C36,42 38,40 40,40 Z M68,40 C71,40 73,42 73,45 C73,48 71,49 68,49 C65,49 63,47 63,44 C63,42 65,40 68,40 Z" />
-    <path android:fillColor="#FFFFB36B" android:pathData="M49,53 L59,53 L54,62 Z" />
-    <path android:fillColor="#FFEEF7F3" android:pathData="M20,62 L35,69 L54,76 L54,91 L34,83 L20,72 Z" />
-    <path android:fillColor="#FFD4EAE3" android:pathData="M88,62 L73,69 L54,76 L54,91 L74,83 L88,72 Z" />
-    <path android:fillColor="#FF78B9B0" android:pathData="M20,62 L35,69 L54,76 L73,69 L88,62 L88,72 L74,83 L54,91 L34,83 L20,72 Z" />
-    <path android:fillColor="#FF315F68" android:pathData="M29,72 L48,80 L48,84 L29,77 Z M79,72 L60,80 L60,84 L79,77 Z" />
+    <!-- Keep the complete mark inside Android's adaptive-icon safe zone. -->
+    <path
+        android:fillColor="#FF6F5233"
+        android:pathData="M26,32 C36,26 46,27 54,34 C62,27 72,26 82,32 L82,77 C71,72 62,74 54,81 C46,74 37,72 26,77 Z" />
+    <path
+        android:fillColor="#FFFFF8EA"
+        android:pathData="M30,35 C38,31 47,32 52,38 L52,75 C45,70 37,70 30,73 Z" />
+    <path
+        android:fillColor="#FFFFF8EA"
+        android:pathData="M56,38 C61,32 70,31 78,35 L78,73 C71,70 63,70 56,75 Z" />
+    <path
+        android:fillColor="#FFD5B987"
+        android:pathData="M53,38 L55,38 L55,77 L54,79 L53,77 Z" />
+    <path
+        android:fillColor="#FFB68D55"
+        android:pathData="M35,43 C40,41 45,42 48,45 L48,48 C44,45 40,45 35,47 Z M60,45 C64,42 69,41 74,43 L74,47 C69,45 64,45 60,48 Z" />
 </vector>
