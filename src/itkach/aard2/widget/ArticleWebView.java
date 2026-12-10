@@ -64,15 +64,31 @@ public class ArticleWebView extends SearchableWebView {
               if (document.getElementById('wordwise-section-style')) return;
               var style = document.createElement('style');
               style.id = 'wordwise-section-style';
-              style.textContent = '.ww-section-heading{display:flex;align-items:center;gap:.6em;cursor:pointer;border-radius:12px;padding:.5em .7em;margin:.8em 0 .25em;background:rgba(127,127,127,.09)}' +
-                '.ww-section-heading:after{content:"⌄";font-size:1.1em;margin-left:auto;transition:transform .18s ease;opacity:.7}' +
-                '.ww-section-heading[aria-expanded="true"]:after{transform:rotate(180deg)}' +
-                '.ww-section-body{padding:0 .25em}';
+              style.textContent =
+                '.ww-section-card{display:block!important;margin:1em 0!important;padding:.55em .7em .65em!important;border:1px solid rgba(90,110,150,.16)!important;border-radius:20px!important;background:rgba(100,120,170,.075)!important;overflow:hidden!important}' +
+                '.ww-section-card:nth-of-type(6n+2){background:rgba(20,145,125,.075)!important;border-color:rgba(20,145,125,.2)!important}' +
+                '.ww-section-card:nth-of-type(6n+3){background:rgba(205,135,45,.085)!important;border-color:rgba(205,135,45,.22)!important}' +
+                '.ww-section-card:nth-of-type(6n+4){background:rgba(145,90,175,.075)!important;border-color:rgba(145,90,175,.2)!important}' +
+                '.ww-section-card:nth-of-type(6n+5){background:rgba(55,130,190,.075)!important;border-color:rgba(55,130,190,.2)!important}' +
+                '.ww-section-card:nth-of-type(6n){background:rgba(195,95,105,.075)!important;border-color:rgba(195,95,105,.2)!important}' +
+                '.ww-section-heading{display:flex!important;align-items:center!important;gap:.55em!important;cursor:pointer!important;font-size:1em!important;line-height:1.35!important;font-weight:650!important;margin:0!important;padding:.35em .25em!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#5265a8!important}' +
+                '.ww-section-card:nth-of-type(6n+2)>.ww-section-heading{color:#087d6d!important}' +
+                '.ww-section-card:nth-of-type(6n+3)>.ww-section-heading{color:#986018!important}' +
+                '.ww-section-card:nth-of-type(6n+4)>.ww-section-heading{color:#80519b!important}' +
+                '.ww-section-card:nth-of-type(6n+5)>.ww-section-heading{color:#276b9d!important}' +
+                '.ww-section-card:nth-of-type(6n)>.ww-section-heading{color:#a34f5a!important}' +
+                '.ww-section-heading:after{content:"⌄";font-size:1.05em;font-weight:500;margin-left:auto;opacity:.75;transition:transform .18s ease}' +
+                '.ww-section-heading[aria-expanded="false"]:after{transform:rotate(-90deg)}' +
+                '.ww-section-body{padding:.35em .25em .2em!important}' +
+                '.ww-section-body[hidden]{display:none!important}' +
+                '@media(prefers-color-scheme:dark){.ww-section-card{border-color:rgba(190,200,230,.16)!important;background:rgba(140,160,210,.09)!important}.ww-section-heading{color:#c0caff!important}.ww-section-card:nth-of-type(6n+2)>.ww-section-heading{color:#8de0d0!important}.ww-section-card:nth-of-type(6n+3)>.ww-section-heading{color:#f0c27d!important}.ww-section-card:nth-of-type(6n+4)>.ww-section-heading{color:#d9b4f0!important}.ww-section-card:nth-of-type(6n+5)>.ww-section-heading{color:#9bd0f5!important}.ww-section-card:nth-of-type(6n)>.ww-section-heading{color:#f1aab1!important}}';
               (document.head || document.documentElement).appendChild(style);
-              var headings = Array.prototype.slice.call(document.querySelectorAll('h2,h3,h4,h5,h6'));
-              headings.forEach(function (heading) {
+              var headings = Array.prototype.slice.call(document.querySelectorAll('h2,h3,h4,h5,h6')).reverse();
+              headings.forEach(function (heading, index) {
                 if (heading.dataset.wwProcessed) return;
                 var level = Number(heading.tagName.substring(1));
+                var card = document.createElement('section');
+                card.className = 'ww-section-card';
                 var body = document.createElement('div');
                 body.className = 'ww-section-body';
                 var next = heading.nextElementSibling;
@@ -86,13 +102,12 @@ public class ArticleWebView extends SearchableWebView {
                 if (!body.childNodes.length) return;
                 heading.dataset.wwProcessed = '1';
                 heading.classList.add('ww-section-heading');
-                var label = (heading.textContent || '').replace(/\\s+/g, ' ').trim().toLowerCase();
-                var expanded = /^(etymology|noun|verb|adjective)(?:\\b|\\s|$)/.test(label);
                 heading.setAttribute('role', 'button');
                 heading.setAttribute('tabindex', '0');
-                heading.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-                heading.parentNode.insertBefore(body, heading.nextSibling);
-                body.hidden = !expanded;
+                heading.setAttribute('aria-expanded', 'true');
+                heading.parentNode.insertBefore(card, heading);
+                card.appendChild(heading);
+                card.appendChild(body);
                 function toggle() {
                   var open = heading.getAttribute('aria-expanded') !== 'true';
                   heading.setAttribute('aria-expanded', open ? 'true' : 'false');

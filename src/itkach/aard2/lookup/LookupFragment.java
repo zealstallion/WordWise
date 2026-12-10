@@ -105,6 +105,17 @@ public class LookupFragment extends BaseListFragment implements LookupListener, 
         searchView.setQueryHint(lookupMenu.getTitle());
         searchView.setIconified(false);
         searchView.setMaxWidth(Integer.MAX_VALUE);
+        // Keep the rounded search field itself, but remove AppCompat's default
+        // underline/plate so it does not peek out beneath the pill on any theme.
+        searchView.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        View searchPlate = searchView.findViewById(androidx.appcompat.R.id.search_plate);
+        if (searchPlate != null) {
+            searchPlate.setBackgroundResource(R.drawable.bg_search_pill);
+        }
+        View submitArea = searchView.findViewById(androidx.appcompat.R.id.submit_area);
+        if (submitArea != null) {
+            submitArea.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        }
         searchView.setOnQueryTextListener(this);
         searchView.setOnCloseListener(() -> true);
         searchView.setSubmitButtonEnabled(false);
