@@ -284,8 +284,8 @@ public class SettingsFragment extends Fragment {
         } catch (SecurityException ignored) { /* Some providers return already-persisted grants. */ }
         requireActivity().getSharedPreferences(SYNC_PREFS, Context.MODE_PRIVATE).edit()
                 .putString(SYNC_URI_KEY, uri.toString()).apply();
-        SyncScheduler.schedule(requireContext());
-        SyncScheduler.syncNow(requireContext());
+        // If the app is already visible, begin the foreground sync loop immediately.
+        SyncScheduler.onForeground(requireContext());
     }
 
     /** Queues a conflict-aware sync; WorkManager retries when Drive is temporarily unavailable. */
