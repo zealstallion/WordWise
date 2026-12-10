@@ -4,9 +4,7 @@
     android:id="@+id/card_view"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="0dp">
+    style="@style/Widget.AppTheme.CardView.ListItem">
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:layout_width="match_parent"
