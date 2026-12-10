@@ -13,7 +13,7 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.card.MaterialCardView;
-import com.google.android.material.elevation.SurfaceColors;
+import com.google.android.material.color.MaterialColors;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -110,7 +110,8 @@ public class LookupResultAdapter extends RecyclerView.Adapter<LookupResultAdapte
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             cardView = itemView.findViewById(R.id.card_view);
-            cardView.setCardBackgroundColor(SurfaceColors.SURFACE_1.getColor(itemView.getContext()));
+            cardView.setCardBackgroundColor(MaterialColors.getColor(itemView,
+                    com.google.android.material.R.attr.colorSurfaceContainerLow));
             titleView = itemView.findViewById(R.id.blob_descriptor_key);
             sourceView = itemView.findViewById(R.id.blob_descriptor_source);
             itemView.findViewById(R.id.blob_descriptor_timestamp).setVisibility(View.GONE);
