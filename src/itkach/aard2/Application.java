@@ -215,7 +215,7 @@ public class Application extends android.app.Application {
 
         @Override
         public void onActivityStarted(@NonNull Activity activity) {
-            if (startedActivityCount++ == 0) SyncScheduler.onForeground(Application.this);
+            if (startedActivityCount++ == 0) SyncScheduler.onForeground(Application.get());
         }
 
         @Override
@@ -229,7 +229,7 @@ public class Application extends android.app.Application {
         @Override
         public void onActivityStopped(@NonNull Activity activity) {
             startedActivityCount = Math.max(0, startedActivityCount - 1);
-            if (startedActivityCount == 0) SyncScheduler.onBackground(Application.this);
+            if (startedActivityCount == 0) SyncScheduler.onBackground(Application.get());
         }
 
         @Override
