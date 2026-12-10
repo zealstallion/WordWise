@@ -308,7 +308,7 @@ public class ArticleWebView extends SearchableWebView {
               }
 
               function collapseNamedSections() {
-                var names = /^(?:etymology(?:\\s+\\d+)?|pronunciation(?:\\s+\\d+)?)$/i;
+                var names = /^(?:etymology(?:\s+\d+)?|pronunciation(?:\s+\d+)?)$/i;
                 var candidates = Array.from(document.body.querySelectorAll('h1,h2,h3,h4,h5,h6,p,div,dt,strong,b'));
                 candidates.forEach(function (heading) {
                   if (!heading.parentNode || heading.closest('details.ww-section')) return;
