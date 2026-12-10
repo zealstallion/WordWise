@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
@@ -87,6 +88,25 @@ public class SettingsFragment extends Fragment {
             });
 
     private static final String BACKUP_FILE_NAME = "wordwise-backup.json";
+    private static final String SYNC_PREFS = "wordwise_sync";
+    private static final String SYNC_URI_KEY = "sync_document_uri";
+    private static final String SYNC_FILE_NAME = "wordwise-sync.json";
+
+    public final ActivityResultLauncher<String> syncCreateChooser = registerForActivityResult(
+            new ActivityResultContracts.CreateDocument("application/json"),
+            uri -> {
+                if (uri == null) return;
+                persistSyncUri(uri);
+                syncNow();
+            });
+
+    public final ActivityResultLauncher<String[]> syncOpenChooser = registerForActivityResult(
+            new ActivityResultContracts.OpenDocument(),
+            uri -> {
+                if (uri == null) return;
+                persistSyncUri(uri);
+                syncNow();
+            });
     private static final int BACKUP_MAX_CHARS = 8 * 1024 * 1024;
 
     public final ActivityResultLauncher<String> backupExportChooser = registerForActivityResult(
@@ -237,6 +257,78 @@ public class SettingsFragment extends Fragment {
             Log.d(TAG, "No activity to open a document", e);
             Toast.makeText(requireActivity(), R.string.msg_no_activity_to_get_content, Toast.LENGTH_LONG).show();
         }
+    }
+
+
+    /** Creates a shared JSON sync document in Google Drive or another document provider. */
+    public void createSyncFile() {
+        try { syncCreateChooser.launch(SYNC_FILE_NAME); }
+        catch (ActivityNotFoundException e) {
+            Toast.makeText(requireActivity(), R.string.msg_no_activity_to_get_content, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** Connects this device to an existing shared sync document. */
+    public void connectSyncFile() {
+        try { syncOpenChooser.launch(new String[]{"application/json", "text/plain", "*/*"}); }
+        catch (ActivityNotFoundException e) {
+            Toast.makeText(requireActivity(), R.string.msg_no_activity_to_get_content, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void persistSyncUri(@NonNull Uri uri) {
+        try {
+            requireActivity().getContentResolver().takePersistableUriPermission(uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        } catch (SecurityException ignored) { /* Some providers return already-persisted grants. */ }
+        requireActivity().getSharedPreferences(SYNC_PREFS, Context.MODE_PRIVATE).edit()
+                .putString(SYNC_URI_KEY, uri.toString()).apply();
+    }
+
+    /** Merges both devices' bookmarks/history and writes the merged snapshot back to the shared file. */
+    public void syncNow() {
+        Context appContext = requireContext().getApplicationContext();
+        SharedPreferences prefs = appContext.getSharedPreferences(SYNC_PREFS, Context.MODE_PRIVATE);
+        String savedUri = prefs.getString(SYNC_URI_KEY, null);
+        if (savedUri == null) {
+            Toast.makeText(requireActivity(), R.string.msg_sync_choose_file_first, Toast.LENGTH_LONG).show();
+            return;
+        }
+        Uri uri = Uri.parse(savedUri);
+        SlobHelper helper = SlobHelper.getInstance();
+        ThreadUtils.postOnBackgroundThread(() -> {
+            BlobDescriptorBackup.Content remote;
+            try (InputStream input = appContext.getContentResolver().openInputStream(uri)) {
+                if (input == null) throw new IOException("Could not read sync file");
+                String json = Utils.readStream(input, BACKUP_MAX_CHARS);
+                if (json.trim().isEmpty()) {
+                    remote = new BlobDescriptorBackup.Content(new java.util.ArrayList<>(),
+                            new java.util.ArrayList<>(), new java.util.ArrayList<>());
+                } else {
+                    remote = helper.readBackup(new ByteArrayInputStream(json.getBytes(StandardCharsets.UTF_8)));
+                }
+            } catch (IOException | SecurityException e) {
+                Log.w(TAG, "Drive sync read failed", e);
+                showToast(appContext, appContext.getString(R.string.msg_sync_failed));
+                return;
+            }
+            ThreadUtils.postOnMainThread(() -> {
+                helper.applySyncContent(remote);
+                BlobDescriptorBackup.Content merged = helper.snapshotForSync();
+                ThreadUtils.postOnBackgroundThread(() -> {
+                    try (OutputStream output = appContext.getContentResolver().openOutputStream(uri, "wt")) {
+                        if (output == null) throw new IOException("Could not write sync file");
+                        helper.writeBackup(output, merged);
+                    } catch (IOException | SecurityException e) {
+                        Log.w(TAG, "Drive sync write failed", e);
+                        showToast(appContext, appContext.getString(R.string.msg_sync_failed));
+                        return;
+                    }
+                    prefs.edit().putLong("last_sync_at", System.currentTimeMillis()).apply();
+                    showToast(appContext, appContext.getString(R.string.msg_sync_complete));
+                });
+            });
+        });
     }
 
     private void writeBackupTo(@NonNull Uri uri) {
