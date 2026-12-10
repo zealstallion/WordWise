@@ -56,8 +56,7 @@ Visited articles are automatically added to history and appear in
 History tab. Articles can also be bookmarked (tap Bookmark icon
 when viewing article). Bookmarked articles
 appear in Bookmarks tab. Bookmarks and history can be
-filtered and sorted by time or article title. Both bookmarks and
-history are limited to a hundred of most recently used items. To
+filtered and sorted by time or article title. History is limited to the 100 most recently used items; bookmarks are kept without a fixed cap. To
 remove bookmark or history record, long tap a list item to enter
 selection mode, tap items to be removed, tap Trash Can icon and
 confirm. A bookmark can also be removed by tapping Bookmark icon
