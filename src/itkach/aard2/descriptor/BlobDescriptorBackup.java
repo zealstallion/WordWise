@@ -86,6 +86,15 @@ public final class BlobDescriptorBackup {
                              @NonNull List<BlobDescriptor> history,
                              @NonNull List<String> folders,
                              long exportedAt) throws IOException {
+        write(out, mapper, bookmarks, history, folders, exportedAt, new ArrayList<>(), new ArrayList<>());
+    }
+
+    public static void write(@NonNull OutputStream out, @NonNull ObjectMapper mapper,
+                             @NonNull List<BlobDescriptor> bookmarks,
+                             @NonNull List<BlobDescriptor> history,
+                             @NonNull List<String> folders, long exportedAt,
+                             @NonNull List<String> deletedBookmarks,
+                             @NonNull List<String> deletedHistory) throws IOException {
         ObjectNode root = mapper.createObjectNode();
         root.put(PROP_FORMAT, FORMAT);
         root.put(PROP_VERSION, VERSION);
