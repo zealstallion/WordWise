@@ -48,7 +48,6 @@ public final class SyncScheduler {
 
     /** Start polling while the app is visible. Safe to call repeatedly. */
     public static synchronized void onForeground(@NonNull Context context) {
-        if (foreground) return;
         foreground = true;
         Context app = context.getApplicationContext();
         if (app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(URI_KEY, null) == null) return;
