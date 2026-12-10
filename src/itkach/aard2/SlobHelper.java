@@ -242,12 +242,64 @@ public final class SlobHelper {
                 new ArrayList<>(history.getList()), new ArrayList<>(folders));
     }
 
+    /** Snapshot including deletion markers for bidirectional Drive sync. */
+    @MainThread
+    @NonNull
+    public BlobDescriptorBackup.Content snapshotForSync() {
+        BlobDescriptorBackup.Content content = snapshotForBackup();
+        return new BlobDescriptorBackup.Content(content.bookmarks, content.history, content.folders,
+                new ArrayList<>(SyncTombstones.get("bookmarks")),
+                new ArrayList<>(SyncTombstones.get("history")));
+    }
+
+    /** Applies local and remote snapshots; tombstones always win over stale copies. */
+    @MainThread
+    public void applySyncContent(@NonNull BlobDescriptorBackup.Content remote) {
+        BlobDescriptorBackup.Content local = snapshotForSync();
+        Set<String> deletedBookmarks = new HashSet<>(local.deletedBookmarks);
+        deletedBookmarks.addAll(remote.deletedBookmarks);
+        Set<String> deletedHistory = new HashSet<>(local.deletedHistory);
+        deletedHistory.addAll(remote.deletedHistory);
+        bookmarks.replaceFromSync(mergeSyncList(local.bookmarks, remote.bookmarks, deletedBookmarks));
+        history.replaceFromSync(mergeSyncList(local.history, remote.history, deletedHistory));
+        Set<String> folders = new HashSet<>(local.folders);
+        folders.addAll(remote.folders);
+        BookmarkFolderPrefs.addAll(folders);
+        SyncTombstones.replace("bookmarks", deletedBookmarks);
+        SyncTombstones.replace("history", deletedHistory);
+    }
+
+    private List<BlobDescriptor> mergeSyncList(List<BlobDescriptor> local, List<BlobDescriptor> remote,
+                                                Set<String> deletedIds) {
+        Map<String, BlobDescriptor> byId = new HashMap<>();
+        for (BlobDescriptor item : local) {
+            if (item != null && item.id != null && !deletedIds.contains(item.id)) byId.put(item.id, item);
+        }
+        for (BlobDescriptor item : remote) {
+            if (item == null || item.id == null || deletedIds.contains(item.id)) continue;
+            BlobDescriptor current = byId.get(item.id);
+            if (current == null || item.lastAccess > current.lastAccess) byId.put(item.id, item);
+        }
+        List<BlobDescriptor> result = new ArrayList<>();
+        for (BlobDescriptor item : byId.values()) {
+            int match = -1;
+            for (int i = 0; i < result.size(); i++) {
+                BlobDescriptor other = result.get(i);
+                if (item.equals(other) || (java.util.Objects.equals(item.key, other.key)
+                        && java.util.Objects.equals(item.slobUri, other.slobUri))) { match = i; break; }
+            }
+            if (match < 0) result.add(item);
+            else if (item.lastAccess > result.get(match).lastAccess) result.set(match, item);
+        }
+        return result;
+    }
+
     /** Writes a snapshot taken by {@link #snapshotForBackup()} as a backup document. */
     @WorkerThread
     public void writeBackup(@NonNull OutputStream out, @NonNull BlobDescriptorBackup.Content content)
             throws IOException {
         BlobDescriptorBackup.write(out, mapper, content.bookmarks, content.history, content.folders,
-                System.currentTimeMillis());
+                System.currentTimeMillis(), content.deletedBookmarks, content.deletedHistory);
     }
 
     /**
