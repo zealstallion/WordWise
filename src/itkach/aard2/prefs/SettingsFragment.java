@@ -297,6 +297,10 @@ public class SettingsFragment extends Fragment {
         Uri uri = Uri.parse(savedUri);
         SlobHelper helper = SlobHelper.getInstance();
         ThreadUtils.postOnBackgroundThread(() -> {
+            if (!helper.awaitInitialized(30000)) {
+                showToast(appContext, appContext.getString(R.string.msg_sync_failed));
+                return;
+            }
             BlobDescriptorBackup.Content remote;
             try (InputStream input = appContext.getContentResolver().openInputStream(uri)) {
                 if (input == null) throw new IOException("Could not read sync file");
