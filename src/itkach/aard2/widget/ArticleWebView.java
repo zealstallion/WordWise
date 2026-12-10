@@ -187,13 +187,33 @@ public class ArticleWebView extends SearchableWebView {
                   border-radius:999px!important;
                   background:var(--ww-soft)!important;
                 }
-                /* Android WebView's native audio widget needs an explicit usable width.
-                   max-content can collapse it inside Wiktionary's nested table cells. */
+                /* Keep pronunciation audio controls out of Wiktionary's bordered table treatment. */
+                html.ww-light body table:has(audio),
+                html.ww-dark body table:has(audio) {
+                  display:inline-table!important;
+                  width:auto!important;
+                  max-width:100%!important;
+                  table-layout:auto!important;
+                  border:0!important;
+                  border-collapse:separate!important;
+                  background:transparent!important;
+                }
+                html.ww-light body table:has(audio) tr,
+                html.ww-dark body table:has(audio) tr,
+                html.ww-light body table:has(audio) td,
+                html.ww-dark body table:has(audio) td,
+                html.ww-light body table:has(audio) th,
+                html.ww-dark body table:has(audio) th {
+                  border:0!important;
+                  background:transparent!important;
+                  padding:0 .18em!important;
+                  vertical-align:middle!important;
+                }
                 html.ww-light body audio, html.ww-dark body audio {
                   display:inline-block!important;
-                  width:320px!important;
-                  min-width:280px!important;
-                  max-width:100%!important;
+                  width:300px!important;
+                  min-width:240px!important;
+                  max-width:calc(100vw - 40px)!important;
                   height:54px!important;
                   padding:0!important;
                   border:0!important;
@@ -307,9 +327,24 @@ public class ArticleWebView extends SearchableWebView {
               (document.head || root).appendChild(style);
 
               function normalizeAudioControls() {
-                var audioSelector = 'a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".wav" i],a[href$=".ogg" i],a[href$=".spx" i],.audio,.audio-link,.audio-button,.sound,.sound-link,.dsl-sound,button[aria-label*="audio" i],button[title*="audio" i]';
+                var audioSelector = 'audio,a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".wav" i],a[href$=".ogg" i],a[href$=".spx" i],.audio,.audio-link,.audio-button,.sound,.sound-link,.dsl-sound,button[aria-label*="audio" i],button[title*="audio" i]';
                 document.querySelectorAll(audioSelector).forEach(function (el) {
                   el.style.setProperty('display', 'inline-block', 'important');
+                  var audioTable = el.closest('table');
+                  if (audioTable && (el.tagName === 'AUDIO' || audioTable.querySelector('audio'))) {
+                    audioTable.style.setProperty('display', 'inline-table', 'important');
+                    audioTable.style.setProperty('width', 'auto', 'important');
+                    audioTable.style.setProperty('max-width', '100%', 'important');
+                    audioTable.style.setProperty('table-layout', 'auto', 'important');
+                    audioTable.style.setProperty('border', '0', 'important');
+                    audioTable.style.setProperty('background', 'transparent', 'important');
+                    audioTable.querySelectorAll('tr,td,th').forEach(function (cell) {
+                      cell.style.setProperty('border', '0', 'important');
+                      cell.style.setProperty('background', 'transparent', 'important');
+                      cell.style.setProperty('padding', '0 .18em', 'important');
+                      cell.style.setProperty('vertical-align', 'middle', 'important');
+                    });
+                  }
                   if (el.tagName === 'AUDIO') {
                     el.style.setProperty('width', '320px', 'important');
                     el.style.setProperty('min-width', '280px', 'important');
