@@ -252,23 +252,23 @@
 
     <!-- Backup section -->
     <string name="setting_backup">Bookmarks &amp; History</string>
-    <string name="setting_backup_subtitle">Back up or import manually. Connect the same cloud backup file on each device to enable automatic daily sync.</string>
-    <string name="setting_backup_sync_never">Automatic sync is enabled after you connect a shared file. Sync runs daily and when you open WordWise after a day away.</string>
-    <string name="setting_backup_sync_last">Automatic daily sync is on. Last successful sync: %1$s.</string>
-    <string name="setting_backup_sync_failed">Automatic daily sync is on, but the last sync failed. WordWise will retry when the file and network are available.</string>
+    <string name="setting_backup_subtitle">Choose the folder Syncthing shares on this device. Select the matching shared folder on every device; Syncthing transfers the sync file between them.</string>
+    <string name="setting_backup_sync_never">Syncthing folder connected. WordWise checks the local sync file while the app is open.</string>
+    <string name="setting_backup_sync_last">Syncthing folder connected. Last local merge: %1$s.</string>
+    <string name="setting_backup_sync_failed">WordWise couldn't read or update the local Syncthing folder. Check folder access and try again.</string>
     <string name="action_export">Export</string>
     <string name="action_import">Import</string>
     <string name="msg_backup_exported">Exported %1$d bookmarks, %2$d history entries</string>
     <string name="msg_backup_imported">Imported %1$d bookmarks, %2$d history entries</string>
     <string name="msg_backup_export_failed">Failed to write backup file</string>
     <string name="msg_backup_import_failed">Not a valid backup file</string>
-    <string name="action_create_sync_file">Create shared sync file</string>
-    <string name="action_connect_sync_file">Connect existing file</string>
-    <string name="action_sync_now">Sync now</string>
-    <string name="msg_sync_queued">Sync queued. WordWise will retry if the cloud provider is unavailable.</string>
-    <string name="msg_sync_choose_file_first">Create or connect a shared sync file first</string>
-    <string name="msg_sync_complete">Bookmarks and history synced</string>
-    <string name="msg_sync_failed">Sync failed. Check the Drive file permission and try again.</string>
+    <string name="action_select_syncthing_folder">Choose Syncthing folder</string>
+    <string name="action_sync_now">Check for changes</string>
+    <string name="msg_sync_checking">WordWise is checking its local sync file. Syncthing transfers changes between devices.</string>
+    <string name="msg_sync_choose_folder_first">Choose the Syncthing-shared folder first</string>
+    <string name="msg_sync_folder_permission_failed">WordWise couldn't keep access to that folder. Please select it again.</string>
+    <string name="msg_sync_complete">Bookmarks and history merged with the local Syncthing file</string>
+    <string name="msg_sync_failed">Couldn't access the local Syncthing sync file. Check folder access.</string>
 
     <!-- About section -->
     <string name="setting_about_source">Source Code</string>
