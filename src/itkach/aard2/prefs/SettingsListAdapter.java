@@ -619,6 +619,9 @@ public class SettingsListAdapter extends RecyclerView.Adapter<SettingsListAdapte
         View view = holder.itemView;
         MaterialButton exportBtn = view.findViewById(R.id.export_backup_button);
         MaterialButton importBtn = view.findViewById(R.id.import_backup_button);
+        MaterialButton createSyncBtn = view.findViewById(R.id.create_sync_button);
+        MaterialButton connectSyncBtn = view.findViewById(R.id.connect_sync_button);
+        MaterialButton syncNowBtn = view.findViewById(R.id.sync_now_button);
 
         exportBtn.setOnClickListener(v -> {
             if (fragment instanceof SettingsFragment) {
@@ -626,9 +629,16 @@ public class SettingsListAdapter extends RecyclerView.Adapter<SettingsListAdapte
             }
         });
         importBtn.setOnClickListener(v -> {
-            if (fragment instanceof SettingsFragment) {
-                ((SettingsFragment) fragment).importBackup();
-            }
+            if (fragment instanceof SettingsFragment) ((SettingsFragment) fragment).importBackup();
+        });
+        createSyncBtn.setOnClickListener(v -> {
+            if (fragment instanceof SettingsFragment) ((SettingsFragment) fragment).createSyncFile();
+        });
+        connectSyncBtn.setOnClickListener(v -> {
+            if (fragment instanceof SettingsFragment) ((SettingsFragment) fragment).connectSyncFile();
+        });
+        syncNowBtn.setOnClickListener(v -> {
+            if (fragment instanceof SettingsFragment) ((SettingsFragment) fragment).syncNow();
         });
     }
 
