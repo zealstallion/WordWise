@@ -113,11 +113,10 @@ public class ArticleWebView extends SearchableWebView {
                   letter-spacing:-.025em!important;
                   line-height:1.18!important;
                   margin:.2em 0 .8em!important;
-                  padding:0 0 .62em!important;
-                  border:0!important;
-                  border-bottom:1px solid var(--ww-line)!important;
-                  border-radius:0!important;
-                  background:transparent!important;
+                  padding:.72em .82em!important;
+                  border:1px solid var(--ww-line)!important;
+                  border-radius:18px!important;
+                  background:var(--ww-soft)!important;
                 }
                 html.ww-light body h2, html.ww-dark body h2 {
                   color:var(--ww-accent)!important;
