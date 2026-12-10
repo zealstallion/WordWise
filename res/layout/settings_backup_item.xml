@@ -59,30 +59,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="@string/action_create_sync_file" />
+            android:text="@string/action_select_syncthing_folder" />
 
-        <androidx.appcompat.widget.LinearLayoutCompat
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sync_now_button"
+            style="@style/Widget.Material3.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/connect_sync_button"
-                style="@style/Widget.Material3.Button.TonalButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/action_connect_sync_file" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/sync_now_button"
-                style="@style/Widget.Material3.Button"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_weight="1"
-                android:text="@string/action_sync_now" />
-        </androidx.appcompat.widget.LinearLayoutCompat>
+            android:layout_marginTop="8dp"
+            android:text="@string/action_sync_now" />
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
