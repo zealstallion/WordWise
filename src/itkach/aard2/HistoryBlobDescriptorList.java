@@ -11,7 +11,7 @@ public class HistoryBlobDescriptorList extends BlobDescriptorList {
     }
 
     HistoryBlobDescriptorList(DescriptorStore<BlobDescriptor> store, int maxSize) {
-        super(store, maxSize);
+        super(store, maxSize, "history");
     }
 
     @Override
@@ -25,6 +25,7 @@ public class HistoryBlobDescriptorList extends BlobDescriptorList {
             BlobDescriptor oldBd = list.get(index);
             list.set(index, bd);
             store.delete(oldBd.id);
+            if (oldBd.id != null) SyncTombstones.record(syncCollection, oldBd.id);
             store.save(bd);
             notifyDataSetChanged();
             return bd;
