@@ -43,7 +43,6 @@
             android:layout_marginBottom="8dp"
             android:background="@drawable/bg_navigation_pill"
             android:elevation="3dp"
-            app:itemActiveIndicatorEnabled="false"
             app:itemHorizontalTranslationEnabled="false"
             app:menu="@menu/activity_main_navigation_actions" />
 
