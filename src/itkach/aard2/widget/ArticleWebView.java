@@ -55,75 +55,67 @@ public class ArticleWebView extends SearchableWebView {
     public static final String TAG = ArticleWebView.class.getSimpleName();
 
     /**
-     * Adds lightweight disclosure controls to dictionary article headings. Core parts of
-     * speech and etymology stay open; secondary sections start collapsed to keep long
-     * entries readable. The original article markup and dictionary data remain untouched.
+     * Applies a quiet editorial reading surface to dictionary content. It deliberately
+     * leaves the source DOM intact: every heading and definition remains visible, and
+     * dictionaries keep their own semantic structure and navigation anchors.
      */
-    private static final String COLLAPSIBLE_SECTIONS_SCRIPT = """
+    private static final String WORDWISE_ARTICLE_STYLE_SCRIPT = """
             (function () {
-              if (document.getElementById('wordwise-section-style')) return;
+              var root = document.documentElement;
+              root.classList.remove('ww-light', 'ww-dark');
+              root.classList.add('__WW_THEME__');
+              if (document.getElementById('wordwise-article-style')) return;
+
               var style = document.createElement('style');
-              style.id = 'wordwise-section-style';
-              style.textContent =
-                '.ww-section-card{display:block!important;margin:1em 0!important;padding:.55em .7em .65em!important;border:1px solid rgba(90,110,150,.16)!important;border-radius:20px!important;background:rgba(100,120,170,.075)!important;overflow:hidden!important}' +
-                '.ww-section-card:nth-of-type(6n+2){background:rgba(20,145,125,.075)!important;border-color:rgba(20,145,125,.2)!important}' +
-                '.ww-section-card:nth-of-type(6n+3){background:rgba(205,135,45,.085)!important;border-color:rgba(205,135,45,.22)!important}' +
-                '.ww-section-card:nth-of-type(6n+4){background:rgba(145,90,175,.075)!important;border-color:rgba(145,90,175,.2)!important}' +
-                '.ww-section-card:nth-of-type(6n+5){background:rgba(55,130,190,.075)!important;border-color:rgba(55,130,190,.2)!important}' +
-                '.ww-section-card:nth-of-type(6n){background:rgba(195,95,105,.075)!important;border-color:rgba(195,95,105,.2)!important}' +
-                '.ww-section-heading{display:flex!important;align-items:center!important;gap:.55em!important;cursor:pointer!important;font-size:1em!important;line-height:1.35!important;font-weight:650!important;margin:0!important;padding:.35em .25em!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#5265a8!important}' +
-                '.ww-section-card:nth-of-type(6n+2)>.ww-section-heading{color:#087d6d!important}' +
-                '.ww-section-card:nth-of-type(6n+3)>.ww-section-heading{color:#986018!important}' +
-                '.ww-section-card:nth-of-type(6n+4)>.ww-section-heading{color:#80519b!important}' +
-                '.ww-section-card:nth-of-type(6n+5)>.ww-section-heading{color:#276b9d!important}' +
-                '.ww-section-card:nth-of-type(6n)>.ww-section-heading{color:#a34f5a!important}' +
-                '.ww-section-heading:after{content:"⌄";font-size:1.05em;font-weight:500;margin-left:auto;opacity:.75;transition:transform .18s ease}' +
-                '.ww-section-heading[aria-expanded="false"]:after{transform:rotate(-90deg)}' +
-                '.ww-section-body{padding:.35em .25em .2em!important}' +
-                '.ww-section-body[hidden]{display:none!important}' +
-                '@media(prefers-color-scheme:dark){.ww-section-card{border-color:rgba(190,200,230,.16)!important;background:rgba(140,160,210,.09)!important}.ww-section-heading{color:#c0caff!important}.ww-section-card:nth-of-type(6n+2)>.ww-section-heading{color:#8de0d0!important}.ww-section-card:nth-of-type(6n+3)>.ww-section-heading{color:#f0c27d!important}.ww-section-card:nth-of-type(6n+4)>.ww-section-heading{color:#d9b4f0!important}.ww-section-card:nth-of-type(6n+5)>.ww-section-heading{color:#9bd0f5!important}.ww-section-card:nth-of-type(6n)>.ww-section-heading{color:#f1aab1!important}}';
+              style.id = 'wordwise-article-style';
+              style.textContent = `
+                .ww-light {
+                  color-scheme: light;
+                  --ww-paper: #FBF7EF; --ww-ink: #2C261F; --ww-muted: #655B4E;
+                  --ww-accent: #765735; --ww-link: #73522F; --ww-line: #DED3C2;
+                  --ww-soft: #F0E8DC; --ww-soft-alt: #F6F0E6; --ww-code: #EAE1D4;
+                }
+                .ww-dark {
+                  color-scheme: dark;
+                  --ww-paper: #201D18; --ww-ink: #EAE1D4; --ww-muted: #C0B5A5;
+                  --ww-accent: #D9BC91; --ww-link: #E2C79E; --ww-line: #51493E;
+                  --ww-soft: #332E26; --ww-soft-alt: #29251F; --ww-code: #3D372E;
+                }
+                html, body { background: var(--ww-paper, #FBF7EF) !important; color: var(--ww-ink, #2C261F) !important; }
+                body { font-family: system-ui, -apple-system, Roboto, sans-serif !important; font-size: 1rem; line-height: 1.62 !important; -webkit-text-size-adjust: 100%; }
+                h1 {
+                  color: var(--ww-ink) !important; font-size: 1.8em !important; font-weight: 750 !important;
+                  letter-spacing: -.025em !important; line-height: 1.18 !important; margin: .35em 0 .8em !important;
+                  padding: 0 0 .55em !important; border-bottom: 1px solid var(--ww-line) !important; background: transparent !important;
+                }
+                h2, h3 {
+                  color: var(--ww-accent) !important; font-size: 1.08em !important; font-weight: 700 !important;
+                  line-height: 1.35 !important; margin: 1.35em 0 .65em !important; padding: .58em .78em !important;
+                  border: 1px solid var(--ww-line) !important; border-left: 3px solid var(--ww-accent) !important;
+                  border-radius: 11px !important; background: var(--ww-soft) !important; box-shadow: none !important;
+                }
+                h4, h5, h6 {
+                  color: var(--ww-ink) !important; font-size: 1em !important; font-weight: 680 !important;
+                  line-height: 1.4 !important; margin: 1.1em 0 .4em !important; padding: 0 !important;
+                  background: transparent !important; border: 0 !important;
+                }
+                p, li, dd, td, th { color: var(--ww-ink); line-height: 1.62 !important; }
+                a, a:visited { color: var(--ww-link) !important; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+                hr { border: 0 !important; border-top: 1px solid var(--ww-line) !important; margin: 1.25em 0 !important; }
+                blockquote {
+                  margin: 1em 0 !important; padding: .7em .9em !important; border-left: 3px solid var(--ww-accent) !important;
+                  border-radius: 0 10px 10px 0 !important; background: var(--ww-soft-alt) !important; color: var(--ww-muted) !important;
+                }
+                pre, code, tt { border-radius: 6px !important; background: var(--ww-code) !important; color: var(--ww-ink) !important; }
+                pre { padding: .8em !important; overflow-x: auto !important; }
+                table { border-collapse: collapse !important; max-width: 100% !important; border-color: var(--ww-line) !important; }
+                th { background: var(--ww-soft) !important; color: var(--ww-accent) !important; font-weight: 700 !important; }
+                th, td { border: 1px solid var(--ww-line) !important; padding: .45em .6em !important; }
+                img, video, svg { max-width: 100% !important; height: auto; }
+                ul, ol { padding-inline-start: 1.45em !important; }
+                ::selection { background: var(--ww-accent); color: var(--ww-paper); }
+              `;
               (document.head || document.documentElement).appendChild(style);
-              var headings = Array.prototype.slice.call(document.querySelectorAll('h2,h3,h4,h5,h6')).reverse();
-              headings.forEach(function (heading, index) {
-                if (heading.dataset.wwProcessed) return;
-                var level = Number(heading.tagName.substring(1));
-                var card = document.createElement('section');
-                card.className = 'ww-section-card';
-                var body = document.createElement('div');
-                body.className = 'ww-section-body';
-                var next = heading.nextElementSibling;
-                while (next) {
-                  var nextLevel = /^H[2-6]$/.test(next.tagName) ? Number(next.tagName.substring(1)) : 99;
-                  if (nextLevel <= level) break;
-                  var current = next;
-                  next = next.nextElementSibling;
-                  body.appendChild(current);
-                }
-                if (!body.childNodes.length) return;
-                heading.dataset.wwProcessed = '1';
-                heading.classList.add('ww-section-heading');
-                heading.setAttribute('role', 'button');
-                heading.setAttribute('tabindex', '0');
-                heading.setAttribute('aria-expanded', 'true');
-                heading.parentNode.insertBefore(card, heading);
-                card.appendChild(heading);
-                card.appendChild(body);
-                function toggle() {
-                  var open = heading.getAttribute('aria-expanded') !== 'true';
-                  heading.setAttribute('aria-expanded', open ? 'true' : 'false');
-                  body.hidden = !open;
-                }
-                heading.addEventListener('click', function (event) {
-                  if (event.target.closest && event.target.closest('a')) return;
-                  toggle();
-                });
-                heading.addEventListener('keydown', function (event) {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    toggle();
-                  }
-                });
-              });
             })();
             """;
 
@@ -447,20 +439,10 @@ public class ArticleWebView extends SearchableWebView {
     }
 
     private void updateBackgrounColor() {
-        int color = Color.WHITE;
-        String preferredStyle = getPreferredStyle().toLowerCase(Locale.ROOT);
-        // webview's default background may "show through" before page
-        // load started and/or before page's style applies (and even after that if
-        // style doesn't explicitly set background).
-        // this is a hack to preemptively set "right" background and prevent
-        // extra flash
-        //
-        // TODO Hack it even more - allow style title to include background color spec
-        // so that this can work with "strategically" named user css
-        if (preferredStyle.contains("night") || preferredStyle.contains("dark")) {
-            color = Color.BLACK;
-        }
-        setBackgroundColor(color);
+        // Match the app's current Material 3 surface to avoid a white/black flash
+        // between the native toolbar and the dictionary's rendered document.
+        setBackgroundColor(MaterialColors.getColor(this,
+                com.google.android.material.R.attr.colorSurface));
     }
 
     private void setCurrentSlobIdFromUrl(String url) {
@@ -550,7 +532,7 @@ public class ArticleWebView extends SearchableWebView {
             view.loadUrl("javascript:" + StyleJsUtils.getStyleSwitcherJs() + ";$SLOB.setStyleTitles($styleSwitcher.getTitles())");
             applyStylePref();
             if (view.getSettings().getJavaScriptEnabled()) {
-                view.evaluateJavascript(COLLAPSIBLE_SECTIONS_SCRIPT, null);
+                view.evaluateJavascript(WORDWISE_ARTICLE_STYLE_SCRIPT.replace("__WW_THEME__", Utils.isNightMode(view.getContext()) ? "ww-dark" : "ww-light"), null);
             }
             view.setVisibility(WebView.VISIBLE);
         }
