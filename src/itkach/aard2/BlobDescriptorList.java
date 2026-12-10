@@ -57,6 +57,7 @@ public class BlobDescriptorList extends AbstractList<BlobDescriptor> {
     protected final Comparator<BlobDescriptor> lastAccessComparator;
     private final Slob.KeyComparator keyComparator;
     protected final int maxSize;
+    protected final String syncCollection;
     private final RuleBasedCollator  filterCollator;
 
     private String filter;
@@ -69,12 +70,17 @@ public class BlobDescriptorList extends AbstractList<BlobDescriptor> {
     private Comparator<BlobDescriptor> comparator;
 
     BlobDescriptorList(DescriptorStore<BlobDescriptor> store) {
-        this(store, 100);
+        this(store, 100, "bookmarks");
     }
 
     BlobDescriptorList(DescriptorStore<BlobDescriptor> store, int maxSize) {
+        this(store, maxSize, "bookmarks");
+    }
+
+    BlobDescriptorList(DescriptorStore<BlobDescriptor> store, int maxSize, String syncCollection) {
         this.store = store;
         this.maxSize = maxSize;
+        this.syncCollection = syncCollection;
         this.list = new ArrayList<>();
         this.filteredList = new ArrayList<>();
         this.dataSetObservable = new DataSetObservable();
@@ -275,6 +281,7 @@ public class BlobDescriptorList extends AbstractList<BlobDescriptor> {
         Utils.sort(this.list, lastAccessComparator);
         while (this.list.size() > this.maxSize) {
             BlobDescriptor lru = this.list.remove(this.list.size() - 1);
+            if (lru.id != null) SyncTombstones.record(syncCollection, lru.id);
             store.delete(lru.id);
         }
     }
@@ -324,12 +331,30 @@ public class BlobDescriptorList extends AbstractList<BlobDescriptor> {
         BlobDescriptor bd = this.list.remove(index);
         if (bd != null) {
             boolean removed = store.delete(bd.id);
+            if (removed && bd.id != null) SyncTombstones.record(syncCollection, bd.id);
             Log.d(TAG, String.format("Item (%s) %s removed? %s", bd.key, bd.id, removed));
             if (removed) {
                 notifyDataSetChanged();
             }
         }
         return bd;
+    }
+
+
+    /** Replaces this collection with the merged, tombstone-filtered Drive sync snapshot. */
+    @MainThread
+    public synchronized void replaceFromSync(@NonNull List<BlobDescriptor> descriptors) {
+        for (BlobDescriptor existing : new ArrayList<>(list)) {
+            if (existing.id != null) store.delete(existing.id);
+        }
+        list.clear();
+        for (BlobDescriptor descriptor : descriptors) {
+            if (descriptor == null || TextUtils.isEmpty(descriptor.slobId) || TextUtils.isEmpty(descriptor.key)) continue;
+            list.add(descriptor);
+            store.save(descriptor);
+        }
+        trimToMaxSize();
+        notifyDataSetChanged();
     }
 
     public boolean contains(Uri contentUrl) {
@@ -369,6 +394,7 @@ public class BlobDescriptorList extends AbstractList<BlobDescriptor> {
             boolean foldersChanged = BookmarkFolders.update(bd, addFolders, removeFolders);
             boolean noteChanged = note != null && BookmarkFolders.setNote(bd, note);
             if (foldersChanged || noteChanged) {
+                bd.lastAccess = System.currentTimeMillis();
                 store.save(bd);
                 changed = true;
             }
@@ -381,6 +407,7 @@ public class BlobDescriptorList extends AbstractList<BlobDescriptor> {
     @MainThread
     public void renameFolder(@NonNull String oldName, @NonNull String newName) {
         for (BlobDescriptor bd : BookmarkFolders.rename(this.list, oldName, newName)) {
+            bd.lastAccess = System.currentTimeMillis();
             store.save(bd);
         }
         if (oldName.equals(folderFilter)) {
@@ -392,6 +419,7 @@ public class BlobDescriptorList extends AbstractList<BlobDescriptor> {
     @MainThread
     public void deleteFolder(@NonNull String name) {
         for (BlobDescriptor bd : BookmarkFolders.remove(this.list, name)) {
+            bd.lastAccess = System.currentTimeMillis();
             store.save(bd);
         }
         if (name.equals(folderFilter)) {
