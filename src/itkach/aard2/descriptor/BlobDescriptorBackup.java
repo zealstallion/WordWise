@@ -43,6 +43,8 @@ public final class BlobDescriptorBackup {
     private static final String PROP_BOOKMARKS = "bookmarks";
     private static final String PROP_HISTORY = "history";
     private static final String PROP_FOLDERS = "folders";
+    private static final String PROP_DELETED_BOOKMARKS = "deletedBookmarks";
+    private static final String PROP_DELETED_HISTORY = "deletedHistory";
 
     /** Parsed backup file content. */
     public static final class Content {
@@ -52,12 +54,22 @@ public final class BlobDescriptorBackup {
         public final List<BlobDescriptor> history;
         @NonNull
         public final List<String> folders;
+        @NonNull public final List<String> deletedBookmarks;
+        @NonNull public final List<String> deletedHistory;
 
         public Content(@NonNull List<BlobDescriptor> bookmarks, @NonNull List<BlobDescriptor> history,
                        @NonNull List<String> folders) {
+            this(bookmarks, history, folders, new ArrayList<>(), new ArrayList<>());
+        }
+
+        public Content(@NonNull List<BlobDescriptor> bookmarks, @NonNull List<BlobDescriptor> history,
+                       @NonNull List<String> folders, @NonNull List<String> deletedBookmarks,
+                       @NonNull List<String> deletedHistory) {
             this.bookmarks = bookmarks;
             this.history = history;
             this.folders = folders;
+            this.deletedBookmarks = deletedBookmarks;
+            this.deletedHistory = deletedHistory;
         }
     }
 
@@ -81,6 +93,8 @@ public final class BlobDescriptorBackup {
         root.set(PROP_FOLDERS, mapper.valueToTree(folders));
         root.set(PROP_BOOKMARKS, toArray(mapper, bookmarks));
         root.set(PROP_HISTORY, toArray(mapper, history));
+        root.set(PROP_DELETED_BOOKMARKS, mapper.valueToTree(deletedBookmarks));
+        root.set(PROP_DELETED_HISTORY, mapper.valueToTree(deletedHistory));
         mapper.writeValue(out, root);
     }
 
@@ -108,7 +122,8 @@ public final class BlobDescriptorBackup {
             throw new IOException("Unsupported backup version: " + version);
         }
         return new Content(toDescriptors(root.get(PROP_BOOKMARKS)), toDescriptors(root.get(PROP_HISTORY)),
-                toTexts(root.get(PROP_FOLDERS)));
+                toTexts(root.get(PROP_FOLDERS)), toTexts(root.get(PROP_DELETED_BOOKMARKS)),
+                toTexts(root.get(PROP_DELETED_HISTORY)));
     }
 
     /**
