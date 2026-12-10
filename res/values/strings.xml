@@ -252,7 +252,7 @@
 
     <!-- Backup section -->
     <string name="setting_backup">Bookmarks &amp; History</string>
-    <string name="setting_backup_subtitle">Save to a file to move them to another device. Importing keeps what you already have.</string>
+    <string name="setting_backup_subtitle">Export to Google Drive or another file provider. Importing merges with what you already have.</string>
     <string name="action_export">Export</string>
     <string name="action_import">Import</string>
     <string name="msg_backup_exported">Exported %1$d bookmarks, %2$d history entries</string>
