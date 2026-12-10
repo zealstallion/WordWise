@@ -1,9 +1,15 @@
-# OSS-Dict for Android
-  OSS-Dict is a fork of [Aard 2 for Android](https://github.com/itkach/aard2-android). It
-  comes with Material design 3 interface, bug fixes and improvements.
+# WordWise for Android
+
+WordWise is an open-source offline dictionary for Android, maintained as a fork of
+[WordWise](https://github.com/Akylas/WordWise), which builds on
+[Aard 2 for Android](https://github.com/itkach/aard2-android).
+
+It supports SLOB, MDict, StarDict and DSL dictionaries, with local bookmarks,
+history, folders and notes. WordWise keeps the original project's GPL-3.0
+licence and required attribution.
 
    
-<h2 align="center">Enjoying OSS-Dict?</h2>
+<h2 align="center">WordWise is free and open source</h2>
 <p align="center">Please consider making a small donation to help fund the project. Developing an application, especially one that is open source and completely free, takes a lot of time and effort.
 <br>
 <br>
@@ -13,33 +19,17 @@
 <hr>
 
 
- ## Installation
+ ## Builds
 
-<div align="center">
-
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Get it on IzzyOnDroid" height="80">](https://apt.izzysoft.de/packages/com.akylas.aard2)
-[<img src="badge_github.png" alt="Get it on GitHub" height="80">](https://github.com/farfromrefug/OSS-Dict/releases)
-[<img src="https://f-droid.org/badge/get-it-on.png"
-    alt="Get it on F-Droid"
-    height="80">](https://f-droid.org/packages/com.akylas.aard2)
-[<img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png"
-    alt="Get it with Obtainium"
-    height="80">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/{%22id%22:%22com.akylas.aard2%22,%22url%22:%22https://github.com/Akylas/OSS-Dict/%22,%22author%22:%22Akylas%22,%22name%22:%22OSS-Dict%22})
-</div>
-
- 
-#### AppVerifier hashes 
-**OSS-Dict**: 
-```
-com.akylas.aard2
-50:C3:30:1E:18:19:70:BE:7D:50:B4:CD:51:E4:40:60:DB:68:76:EB:F6:AD:B0:2E:48:33:6D:B4:04:8E:57:57
-```
+Debug APKs are built automatically for commits to the `dev` branch.
+Open [GitHub Actions](https://github.com/zealstallion/WordWise/actions)
+and download the latest `WordWise-debug` artifact.
 
 ## Dictionaries
 
 You can find 
 
-OSS-Dict supports different dictionary formats:
+WordWise supports different dictionary formats:
 
 * slob: slob-files. [Read here](https://github.com/itkach/slob) about slob. You can get dictionaries from https://github.com/itkach/slob/wiki/Dictionaries
 * MDict: you get dictionaries from https://forum.freemdict.com/t/topic/23143
