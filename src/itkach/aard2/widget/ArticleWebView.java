@@ -160,14 +160,11 @@ public class ArticleWebView extends SearchableWebView {
                   text-decoration-thickness:1px;
                   text-underline-offset:.16em;
                 }
-                /* Keep the dictionary's audio action visible and compact. The link calls
-                   $SLOB.playAudio(); its visible glyph is supplied here so it survives
-                   dictionary styles that use a background sprite for the original icon. */
-                html.ww-light body a[href*="playAudio"],
-                html.ww-dark body a[href*="playAudio"],
+                /* Compact, always-visible play target for dictionary audio links. */
                 html.ww-light body a[href*="playAudio"],
                 html.ww-light body a[onclick*="playAudio"],
-                html.ww-dark body a[href*="playAudio"], a[onclick*="playAudio"] {
+                html.ww-dark body a[href*="playAudio"],
+                html.ww-dark body a[onclick*="playAudio"] {
                   display:inline-flex!important;
                   align-items:center!important;
                   justify-content:center!important;
@@ -190,20 +187,18 @@ public class ArticleWebView extends SearchableWebView {
                   overflow:hidden!important;
                 }
                 html.ww-light body a[href*="playAudio"]::before,
-                html.ww-dark body a[href*="playAudio"]::before,
-                html.ww-light body a[href*="playAudio"]::before,
                 html.ww-light body a[onclick*="playAudio"]::before,
-                html.ww-dark body a[href*="playAudio"], a[onclick*="playAudio"]::before {
+                html.ww-dark body a[href*="playAudio"]::before,
+                html.ww-dark body a[onclick*="playAudio"]::before {
                   content:"▶";
                   display:block!important;
                   font-size:.78em!important;
                   line-height:1!important;
                 }
                 html.ww-light body a[href*="playAudio"] img,
-                html.ww-dark body a[href*="playAudio"] img,
-                html.ww-light body a[href*="playAudio"] img,
                 html.ww-light body a[onclick*="playAudio"] img,
-                html.ww-dark body a[href*="playAudio"], a[onclick*="playAudio"] img {
+                html.ww-dark body a[href*="playAudio"] img,
+                html.ww-dark body a[onclick*="playAudio"] img {
                   display:none!important;
                 }
                 html.ww-light body a[href*="playAudio"],
@@ -278,8 +273,10 @@ public class ArticleWebView extends SearchableWebView {
                 html.ww-light body .sound *, html.ww-dark body .sound *,
                 html.ww-light body .sound-link *, html.ww-dark body .sound-link *,
                 html.ww-light body .dsl-sound *, html.ww-dark body .dsl-sound *,
-                html.ww-light body a[href*="playAudio"], a[onclick*="playAudio"] *,
-                html.ww-dark body a[href*="playAudio"], a[onclick*="playAudio"] *,
+                html.ww-light body a[href*="playAudio"] *,
+                html.ww-light body a[onclick*="playAudio"] *,
+                html.ww-dark body a[href*="playAudio"] *,
+                html.ww-dark body a[onclick*="playAudio"] *,
                 html.ww-light body a[href$=".mp3" i] *,
                 html.ww-dark body a[href$=".mp3" i] *,
                 html.ww-light body a[href$=".wav" i] *,
