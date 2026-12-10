@@ -1,3 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- WordWise parchment palette: warm paper, ink, and restrained botanical accents. -->
+    <color name="colorPrimary">#765735</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorPrimaryContainer">#EFDFC5</color>
+    <color name="colorOnPrimaryContainer">#2B1D0E</color>
+    <color name="colorSecondary">#536B59</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorSecondaryContainer">#DCE8D9</color>
+    <color name="colorOnSecondaryContainer">#17251A</color>
+    <color name="colorTertiary">#875A45</color>
+    <color name="colorOnTertiary">#FFFFFF</color>
+    <color name="colorTertiaryContainer">#F2DED2</color>
+    <color name="colorOnTertiaryContainer">#32190F</color>
+    <color name="colorError">#BA1A1A</color>
+    <color name="colorOnError">#FFFFFF</color>
+    <color name="colorErrorContainer">#FFDAD6</color>
+    <color name="colorOnErrorContainer">#410002</color>
+    <color name="colorBackground">#F7F1E6</color>
+    <color name="colorOnBackground">#2C261F</color>
+    <color name="colorSurface">#FBF7EF</color>
+    <color name="colorOnSurface">#2C261F</color>
+    <color name="colorSurfaceVariant">#EDE4D6</color>
+    <color name="colorOnSurfaceVariant">#51483D</color>
+    <color name="colorSurfaceContainerLowest">#FFFFFF</color>
+    <color name="colorSurfaceContainerLow">#F7F1E7</color>
+    <color name="colorSurfaceContainer">#F0E8DC</color>
+    <color name="colorSurfaceContainerHigh">#EAE1D4</color>
+    <color name="colorSurfaceContainerHighest">#E3D9CA</color>
+    <color name="colorOutline">#817568</color>
+    <color name="colorOutlineVariant">#D4C8B8</color>
+    <color name="colorInverseSurface">#332D25</color>
+    <color name="colorInverseOnSurface">#F6EFE5</color>
+    <color name="colorInversePrimary">#D9BC91</color>
 </resources>
