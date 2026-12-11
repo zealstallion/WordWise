@@ -160,46 +160,30 @@ public class ArticleWebView extends SearchableWebView {
                   text-decoration-thickness:1px;
                   text-underline-offset:.16em;
                 }
-                /* Compact, always-visible play target for dictionary audio links. */
+                /* Preserve the dictionary's native audio icon and clickable anchor. */
                 html.ww-light body a[href*="playAudio"],
                 html.ww-light body a[onclick*="playAudio"],
                 html.ww-dark body a[href*="playAudio"],
                 html.ww-dark body a[onclick*="playAudio"] {
-                  display:inline-flex!important;
-                  align-items:center!important;
-                  justify-content:center!important;
-                  box-sizing:border-box!important;
-                  width:1.65em!important;
-                  min-width:1.65em!important;
-                  max-width:1.65em!important;
-                  height:1.65em!important;
+                  display:inline-block!important;
+                  width:auto!important;
+                  min-width:0!important;
+                  max-width:none!important;
+                  height:auto!important;
                   margin:0 .12em!important;
                   padding:0!important;
-                  border:0!important;
-                  border-radius:50%!important;
-                  background:var(--ww-soft)!important;
-                  color:var(--ww-accent)!important;
+                  overflow:visible!important;
                   vertical-align:middle!important;
                   white-space:nowrap!important;
                   text-decoration:none!important;
-                  font-size:.9em!important;
-                  line-height:1!important;
-                  overflow:hidden!important;
-                }
-                html.ww-light body a[href*="playAudio"]::before,
-                html.ww-light body a[onclick*="playAudio"]::before,
-                html.ww-dark body a[href*="playAudio"]::before,
-                html.ww-dark body a[onclick*="playAudio"]::before {
-                  content:"▶";
-                  display:block!important;
-                  font-size:.78em!important;
-                  line-height:1!important;
                 }
                 html.ww-light body a[href*="playAudio"] img,
                 html.ww-light body a[onclick*="playAudio"] img,
                 html.ww-dark body a[href*="playAudio"] img,
                 html.ww-dark body a[onclick*="playAudio"] img {
-                  display:none!important;
+                  display:inline-block!important;
+                  max-width:none!important;
+                  vertical-align:middle!important;
                 }
                 html.ww-light body a[href*="playAudio"],
                 html.ww-light body a[onclick*="playAudio"],
@@ -374,56 +358,14 @@ public class ArticleWebView extends SearchableWebView {
               `;
               (document.head || root).appendChild(style);
 
-              // Wiktionary audio templates may emit an empty playAudio anchor whose
-              // only visible neighbour is the separate "(file)" link. Give the actual
-              // playback anchor its own visible control without changing its handler.
-              function styleWordWiseAudioLinks() {
-                var selectors = 'a[href*="playAudio"],a[onclick*="playAudio"]';
-                document.querySelectorAll(selectors).forEach(function (anchor) {
-                  if (anchor.getAttribute('data-ww-audio-control') === '1') return;
-                  anchor.setAttribute('data-ww-audio-control', '1');
-                  anchor.textContent = '';
-                  var icon = document.createElement('span');
-                  icon.textContent = '▶';
-                  icon.setAttribute('aria-hidden', 'true');
-                  icon.style.setProperty('display', 'inline-block', 'important');
-                  icon.style.setProperty('color', 'var(--ww-accent)', 'important');
-                  icon.style.setProperty('font-size', '.78em', 'important');
-                  icon.style.setProperty('line-height', '1', 'important');
-                  anchor.appendChild(icon);
-                  anchor.style.setProperty('display', 'inline-flex', 'important');
-                  anchor.style.setProperty('align-items', 'center', 'important');
-                  anchor.style.setProperty('justify-content', 'center', 'important');
-                  anchor.style.setProperty('box-sizing', 'border-box', 'important');
-                  anchor.style.setProperty('width', '1.8em', 'important');
-                  anchor.style.setProperty('min-width', '1.8em', 'important');
-                  anchor.style.setProperty('height', '1.8em', 'important');
-                  anchor.style.setProperty('margin', '0 .25em', 'important');
-                  anchor.style.setProperty('padding', '0', 'important');
-                  anchor.style.setProperty('border', '1px solid var(--ww-line)', 'important');
-                  anchor.style.setProperty('border-radius', '50%', 'important');
-                  anchor.style.setProperty('background', 'var(--ww-soft)', 'important');
-                  anchor.style.setProperty('text-decoration', 'none', 'important');
-                  anchor.style.setProperty('vertical-align', 'middle', 'important');
-                  anchor.style.setProperty('white-space', 'nowrap', 'important');
-                  anchor.setAttribute('aria-label', 'Play pronunciation audio');
-                  anchor.setAttribute('title', 'Play audio');
-                });
-              }
-              styleWordWiseAudioLinks();
-              if (document.body && !window.__wwAudioObserver) {
-                window.__wwAudioObserver = new MutationObserver(styleWordWiseAudioLinks);
-                window.__wwAudioObserver.observe(document.body, {childList:true, subtree:true});
-              }
-
               function normalizeAudioControls() {
-                var audioSelector = 'audio,a[href*="playAudio"], a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".wav" i],a[href$=".ogg" i],a[href$=".spx" i],.audio,.audio-link,.audio-button,.sound,.sound-link,.dsl-sound,button[aria-label*="audio" i],button[title*="audio" i]';
+                var audioSelector = 'audio,a[href$=".mp3" i],a[href$=".wav" i],a[href$=".ogg" i],a[href$=".spx" i],.audio,.audio-link,.audio-button,.sound,.sound-link,.dsl-sound,button[aria-label*="audio" i],button[title*="audio" i]';
                 document.querySelectorAll(audioSelector).forEach(function (el) {
                   var isNativeAudio = el.tagName === 'AUDIO';
-                  el.style.setProperty('display', isNativeAudio ? 'inline-block' : (el.matches('a[href*="playAudio"],a[onclick*="playAudio"]') ? 'inline-flex' : 'inline'), 'important');
-                  el.style.setProperty('width', isNativeAudio ? 'min(100%, 240px)' : (el.matches('a[href*="playAudio"],a[onclick*="playAudio"]') ? '1.65em' : 'auto'), 'important');
+                  el.style.setProperty('display', isNativeAudio ? 'inline-block' : 'inline', 'important');
+                  el.style.setProperty('width', isNativeAudio ? 'min(100%, 240px)' : 'auto', 'important');
                   el.style.setProperty('min-width', '0', 'important');
-                  el.style.setProperty('max-width', el.matches('a[href*="playAudio"],a[onclick*="playAudio"]') ? '1.65em' : '100%', 'important');
+                  el.style.setProperty('max-width', '100%', 'important');
                   var audioLabel = el.closest('span.audio,span.audio-link,span.audio-button,span.sound,span.sound-link,span.dsl-sound');
                   if (!audioLabel && el.parentElement && el.parentElement.tagName === 'SPAN'
                       && (el.parentElement.textContent || '').length <= 80) {
