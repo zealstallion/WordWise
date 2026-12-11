@@ -217,6 +217,32 @@ public class ArticleWebView extends SearchableWebView {
                   border-radius:0!important;
                   background:transparent!important;
                 }
+                /* Keep native Wiktionary/MediaWiki audio buttons visible and tappable. */
+                html.ww-light body .audio, html.ww-dark body .audio,
+                html.ww-light body .audio-link, html.ww-dark body .audio-link,
+                html.ww-light body .audio-button, html.ww-dark body .audio-button,
+                html.ww-light body .sound, html.ww-dark body .sound,
+                html.ww-light body .sound-link, html.ww-dark body .sound-link,
+                html.ww-light body .dsl-sound, html.ww-dark body .dsl-sound,
+                html.ww-light body .mw-tmh-player, html.ww-dark body .mw-tmh-player,
+                html.ww-light body a[href*="playAudio"], html.ww-dark body a[href*="playAudio"],
+                html.ww-light body a[onclick*="playAudio"], html.ww-dark body a[onclick*="playAudio"],
+                html.ww-light body a[href*=".ogg"], html.ww-dark body a[href*=".ogg"],
+                html.ww-light body a[href*=".mp3"], html.ww-dark body a[href*=".mp3"],
+                html.ww-light body a[href*=".wav"], html.ww-dark body a[href*=".wav"],
+                html.ww-light body a[href*=".spx"], html.ww-dark body a[href*=".spx"] {
+                  visibility:visible!important;
+                  opacity:1!important;
+                  filter:none!important;
+                  pointer-events:auto!important;
+                  -webkit-text-fill-color:currentColor!important;
+                }
+                html.ww-light body .audio *, html.ww-dark body .audio *,
+                html.ww-light body .mw-tmh-player *, html.ww-dark body .mw-tmh-player * {
+                  visibility:visible!important;
+                  opacity:1!important;
+                  pointer-events:auto!important;
+                }
                 html.ww-light body audio, html.ww-dark body audio {
                   display:block!important;
                   width:min(100%, 190px)!important;
@@ -461,11 +487,16 @@ public class ArticleWebView extends SearchableWebView {
                 });
               }
 
-              normalizeAudioControls();
+              // Keep dictionary-provided audio controls untouched. Their native markup,
+              // icon styling and click handlers must remain intact in the WebView.
               collapseNamedSections();
 
               function clearDictionaryPaint(element) {
                 if (!element || element.nodeType !== 1 || !element.style) return;
+                // MediaWiki/Wiktionary audio buttons can be rendered with inline
+                // backgrounds or styled descendants. Do not strip their paint:
+                // doing so leaves the reserved button area blank and unusable.
+                if (element.closest('audio,.audio,.audio-link,.audio-button,.sound,.sound-link,.dsl-sound,.mw-tmh-player,a[href*="playAudio"],a[onclick*="playAudio"],a[href*=".ogg"],a[href*=".mp3"],a[href*=".wav"],a[href*=".spx"],a[href*="Special:Redirect/file"]')) return;
                 var tag = element.tagName.toLowerCase();
                 if (!['img','svg','video','canvas'].includes(tag)) {
                   element.style.removeProperty('background');
