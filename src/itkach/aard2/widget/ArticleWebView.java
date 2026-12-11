@@ -243,12 +243,22 @@ public class ArticleWebView extends SearchableWebView {
                   opacity:1!important;
                   pointer-events:auto!important;
                 }
+                /* Keep the native media control from shrinking to a 1–2px sliver
+                   inside Wiktionary's pronunciation table cells. */
+                html.ww-light body td:has(audio), html.ww-dark body td:has(audio),
+                html.ww-light body th:has(audio), html.ww-dark body th:has(audio) {
+                  min-width:190px!important;
+                  white-space:nowrap!important;
+                  vertical-align:middle!important;
+                }
                 html.ww-light body audio, html.ww-dark body audio {
-                  display:block!important;
-                  width:min(100%, 190px)!important;
-                  min-width:0!important;
-                  max-width:100%!important;
-                  height:36px!important;
+                  display:inline-block!important;
+                  box-sizing:border-box!important;
+                  width:190px!important;
+                  min-width:180px!important;
+                  max-width:190px!important;
+                  height:40px!important;
+                  flex:0 0 190px!important;
                   padding:0!important;
                   border:1px solid var(--ww-line)!important;
                   border-radius:9px!important;
