@@ -266,6 +266,39 @@ public class ArticleWebView extends SearchableWebView {
                   color-scheme:inherit!important;
                   vertical-align:middle!important;
                 }
+                /* Reserve room for Wiktionary's adjacent source-file link so it
+                   stays fully on-screen beside the native audio player. */
+                html.ww-light body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href*="Special:Redirect/file"]),
+                html.ww-dark body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href*="Special:Redirect/file"]) {
+                  table-layout:fixed!important;
+                }
+                html.ww-light body td:has(audio), html.ww-dark body td:has(audio) {
+                  width:58%!important;
+                  min-width:0!important;
+                  overflow:hidden!important;
+                }
+                html.ww-light body td:has(a[href*="Special:Redirect/file"]),
+                html.ww-dark body td:has(a[href*="Special:Redirect/file"]) {
+                  width:18%!important;
+                  min-width:0!important;
+                  white-space:nowrap!important;
+                  overflow:visible!important;
+                }
+                html.ww-light body td:has(audio) audio,
+                html.ww-dark body td:has(audio) audio {
+                  width:100%!important;
+                  min-width:0!important;
+                  max-width:100%!important;
+                  flex:1 1 auto!important;
+                }
+                html.ww-light body td:has(a[href*="Special:Redirect/file"]) a[href*="Special:Redirect/file"],
+                html.ww-dark body td:has(a[href*="Special:Redirect/file"]) a[href*="Special:Redirect/file"] {
+                  display:inline-flex!important;
+                  box-sizing:border-box!important;
+                  max-width:100%!important;
+                  min-width:0!important;
+                  white-space:nowrap!important;
+                }
                 /* Wiktionary audio controls are playAudio links inside pronunciation tables. */
                 html.ww-light body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]),
                 html.ww-dark body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) {
