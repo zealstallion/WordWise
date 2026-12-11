@@ -301,6 +301,73 @@ public class ArticleWebView extends SearchableWebView {
                   overflow-wrap:normal!important;
                   word-wrap:normal!important;
                 }
+                /* Give dictionary audio links a real touch target while keeping their
+                   original href/onclick playback handlers intact. */
+                html.ww-light body a[href*="playAudio"],
+                html.ww-light body a[onclick*="playAudio"],
+                html.ww-dark body a[href*="playAudio"],
+                html.ww-dark body a[onclick*="playAudio"],
+                html.ww-light body a[href$=".mp3" i],
+                html.ww-dark body a[href$=".mp3" i],
+                html.ww-light body a[href$=".ogg" i],
+                html.ww-dark body a[href$=".ogg" i],
+                html.ww-light body a[href$=".wav" i],
+                html.ww-dark body a[href$=".wav" i],
+                html.ww-light body a[href$=".spx" i],
+                html.ww-dark body a[href$=".spx" i] {
+                  display:inline-flex!important;
+                  align-items:center!important;
+                  justify-content:center!important;
+                  box-sizing:border-box!important;
+                  min-width:44px!important;
+                  min-height:44px!important;
+                  padding:8px!important;
+                  margin:2px 4px!important;
+                  border:1px solid var(--ww-line)!important;
+                  border-radius:10px!important;
+                  background:var(--ww-soft)!important;
+                  vertical-align:middle!important;
+                  text-decoration:none!important;
+                  cursor:pointer!important;
+                  touch-action:manipulation!important;
+                }
+                html.ww-light body a[href*="playAudio"] img,
+                html.ww-light body a[onclick*="playAudio"] img,
+                html.ww-dark body a[href*="playAudio"] img,
+                html.ww-dark body a[onclick*="playAudio"] img,
+                html.ww-light body a[href$=".mp3" i] img,
+                html.ww-dark body a[href$=".mp3" i] img,
+                html.ww-light body a[href$=".ogg" i] img,
+                html.ww-dark body a[href$=".ogg" i] img,
+                html.ww-light body a[href$=".wav" i] img,
+                html.ww-dark body a[href$=".wav" i] img,
+                html.ww-light body a[href$=".spx" i] img,
+                html.ww-dark body a[href$=".spx" i] img {
+                  display:block!important;
+                  width:20px!important;
+                  height:20px!important;
+                  max-width:none!important;
+                  object-fit:contain!important;
+                }
+                html.ww-light body .mw-tmh-player,
+                html.ww-dark body .mw-tmh-player {
+                  display:inline-flex!important;
+                  align-items:center!important;
+                  min-height:44px!important;
+                  max-width:100%!important;
+                  vertical-align:middle!important;
+                }
+                html.ww-light body .mw-tmh-player button,
+                html.ww-dark body .mw-tmh-player button,
+                html.ww-light body .mw-tmh-player [role="button"],
+                html.ww-dark body .mw-tmh-player [role="button"] {
+                  min-width:44px!important;
+                  min-height:44px!important;
+                  box-sizing:border-box!important;
+                  padding:8px!important;
+                  cursor:pointer!important;
+                  touch-action:manipulation!important;
+                }
                 html.ww-light body details.ww-section,
                 html.ww-dark body details.ww-section {
                   margin:1.05em 0!important;
