@@ -518,7 +518,22 @@ public class ArticleWebView extends SearchableWebView {
                   min-width:max-content!important;
                   flex:none!important;
                 }
-              `;
+              
+                /* WordWise does not need Wiktionary's redundant (file) source link.
+                   Remove its entire table cell so it cannot steal width from audio. */
+                html.ww-light body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"]) td:has(a[href*="Special:Redirect/file"]),
+                html.ww-dark body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"]) td:has(a[href*="Special:Redirect/file"]),
+                html.ww-light body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"]) a[href*="Special:Redirect/file"],
+                html.ww-dark body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"]) a[href*="Special:Redirect/file"] {
+                  display:none!important;
+                }
+                html.ww-light body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"]) td:has(audio),
+                html.ww-dark body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"]) td:has(audio) {
+                  width:100%!important;
+                  min-width:190px!important;
+                  max-width:100%!important;
+                }
+`;
               (document.head || root).appendChild(style);
 
               function normalizeAudioControls() {
