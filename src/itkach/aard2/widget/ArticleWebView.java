@@ -519,19 +519,59 @@ public class ArticleWebView extends SearchableWebView {
                   flex:none!important;
                 }
               
-                /* WordWise does not need Wiktionary's redundant (file) source link.
-                   Remove its entire table cell so it cannot steal width from audio. */
-                html.ww-light body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"]) td:has(a[href*="Special:Redirect/file"]),
-                html.ww-dark body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"]) td:has(a[href*="Special:Redirect/file"]),
-                html.ww-light body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"]) a[href*="Special:Redirect/file"],
-                html.ww-dark body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"]) a[href*="Special:Redirect/file"] {
-                  display:none!important;
-                }
-                html.ww-light body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"]) td:has(audio),
-                html.ww-dark body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"]) td:has(audio) {
-                  width:100%!important;
-                  min-width:190px!important;
+                /* Compact pronunciation layout: the audio control must fit even when
+                   Wiktionary appends a long dialect/phonetic label. */
+                html.ww-light body details.ww-section:has(> summary:first-child),
+                html.ww-dark body details.ww-section:has(> summary:first-child) {
                   max-width:100%!important;
+                }
+                html.ww-light body details.ww-section > .ww-section-content,
+                html.ww-dark body details.ww-section > .ww-section-content {
+                  font-size:.86em!important;
+                  line-height:1.32!important;
+                  max-width:100%!important;
+                  overflow:visible!important;
+                }
+                html.ww-light body details.ww-section > .ww-section-content table,
+                html.ww-dark body details.ww-section > .ww-section-content table {
+                  width:100%!important;
+                  max-width:100%!important;
+                  table-layout:auto!important;
+                  border-collapse:collapse!important;
+                }
+                html.ww-light body details.ww-section > .ww-section-content td,
+                html.ww-dark body details.ww-section > .ww-section-content td,
+                html.ww-light body details.ww-section > .ww-section-content th,
+                html.ww-dark body details.ww-section > .ww-section-content th {
+                  padding:0 .12em!important;
+                  min-width:0!important;
+                  max-width:100%!important;
+                  white-space:normal!important;
+                  overflow-wrap:anywhere!important;
+                  vertical-align:middle!important;
+                }
+                html.ww-light body details.ww-section > .ww-section-content audio,
+                html.ww-dark body details.ww-section > .ww-section-content audio {
+                  width:150px!important;
+                  min-width:0!important;
+                  max-width:100%!important;
+                  height:32px!important;
+                }
+                html.ww-light body details.ww-section > .ww-section-content a[href*="playAudio"],
+                html.ww-dark body details.ww-section > .ww-section-content a[href*="playAudio"],
+                html.ww-light body details.ww-section > .ww-section-content a[onclick*="playAudio"],
+                html.ww-dark body details.ww-section > .ww-section-content a[onclick*="playAudio"] {
+                  min-width:34px!important;
+                  min-height:34px!important;
+                  width:auto!important;
+                  height:auto!important;
+                  padding:4px!important;
+                  margin:1px 2px!important;
+                  flex:0 0 auto!important;
+                }
+                html.ww-light body details.ww-section > .ww-section-content a[href*="Special:Redirect/file"],
+                html.ww-dark body details.ww-section > .ww-section-content a[href*="Special:Redirect/file"] {
+                  display:none!important;
                 }
 `;
               (document.head || root).appendChild(style);
@@ -641,6 +681,47 @@ public class ArticleWebView extends SearchableWebView {
               // Keep dictionary-provided audio controls untouched. Their native markup,
               // icon styling and click handlers must remain intact in the WebView.
               collapseNamedSections();
+
+              // Remove Wiktionary's redundant "(file)" source label from the DOM,
+              // including its table cell. CSS-only hiding left a blank cell in some
+              // dictionary markup variants and caused the player to be clipped.
+              function removePronunciationFileLabels() {
+                var pronunciationSections = Array.from(document.querySelectorAll('details.ww-section'))
+                  .filter(function (section) {
+                    return /^pronunciation(?:\\s+\\d+)?$/i.test(
+                      (section.querySelector(':scope > summary')?.textContent || '').trim());
+                  });
+                pronunciationSections.forEach(function (section) {
+                  section.querySelectorAll('a').forEach(function (link) {
+                    var label = (link.textContent || '').replace(/\\s+/g, '').toLowerCase();
+                    var href = link.getAttribute('href') || '';
+                    if (label === '(file)' || /Special:Redirect\\/file/i.test(href)) {
+                      var cell = link.closest('td,th');
+                      if (cell && cell.querySelectorAll('a').length === 1
+                          && (cell.textContent || '').replace(/\\s+/g, '') === link.textContent.replace(/\\s+/g, '')) {
+                        cell.remove();
+                      } else {
+                        link.remove();
+                      }
+                    }
+                  });
+                  section.querySelectorAll('table').forEach(function (table) {
+                    if (table.querySelector('audio,a[href*="playAudio"],a[onclick*="playAudio"]')) {
+                      table.style.setProperty('width', '100%', 'important');
+                      table.style.setProperty('max-width', '100%', 'important');
+                      table.style.setProperty('table-layout', 'auto', 'important');
+                      table.querySelectorAll('td,th').forEach(function (cell) {
+                        cell.style.setProperty('min-width', '0', 'important');
+                        cell.style.setProperty('max-width', '100%', 'important');
+                        cell.style.setProperty('padding', '0 .12em', 'important');
+                        cell.style.setProperty('white-space', 'normal', 'important');
+                        cell.style.setProperty('overflow-wrap', 'anywhere', 'important');
+                      });
+                    }
+                  });
+                });
+              }
+              removePronunciationFileLabels();
 
               function clearDictionaryPaint(element) {
                 if (!element || element.nodeType !== 1 || !element.style) return;
