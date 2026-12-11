@@ -492,6 +492,32 @@ public class ArticleWebView extends SearchableWebView {
                 ul,ol { padding-inline-start:1.4em!important; }
                 li { margin-block:.22em!important; }
                 ::selection { background:var(--ww-accent); color:var(--ww-paper); }
+                /* Keep the complete Wiktionary source label, including its closing
+                   parenthesis, on one line in the narrow file-link table cell. */
+                html.ww-light body td:has(a[href*="Special:Redirect/file"]),
+                html.ww-dark body td:has(a[href*="Special:Redirect/file"]) {
+                  width:1%!important;
+                  min-width:4.8em!important;
+                  white-space:nowrap!important;
+                  word-break:keep-all!important;
+                  overflow-wrap:normal!important;
+                  word-wrap:normal!important;
+                }
+                html.ww-light body td:has(a[href*="Special:Redirect/file"]) *,
+                html.ww-dark body td:has(a[href*="Special:Redirect/file"]) * {
+                  white-space:nowrap!important;
+                  word-break:keep-all!important;
+                  overflow-wrap:normal!important;
+                  word-wrap:normal!important;
+                }
+                html.ww-light body td:has(a[href*="Special:Redirect/file"]) a[href*="Special:Redirect/file"],
+                html.ww-dark body td:has(a[href*="Special:Redirect/file"]) a[href*="Special:Redirect/file"] {
+                  display:inline-block!important;
+                  width:max-content!important;
+                  max-width:none!important;
+                  min-width:max-content!important;
+                  flex:none!important;
+                }
               `;
               (document.head || root).appendChild(style);
 
