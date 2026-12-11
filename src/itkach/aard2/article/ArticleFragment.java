@@ -314,8 +314,9 @@ public class ArticleFragment extends Fragment {
     @Override
     public void onDestroy() {
         if (webView != null) {
-            webView.destroy();
+            ArticleWebView oldWebView = webView;
             webView = null;
+            oldWebView.destroy();
         }
         bookmarkMenu = null;
         super.onDestroy();
