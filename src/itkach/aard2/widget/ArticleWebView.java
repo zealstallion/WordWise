@@ -164,10 +164,11 @@ public class ArticleWebView extends SearchableWebView {
                 html.ww-light body a[onclick*="playAudio"],
                 html.ww-dark body a[href*="playAudio"],
                 html.ww-dark body a[onclick*="playAudio"] {
-                  display:inline-block!important;
+                  display:inline-flex!important;
+                  align-items:center!important;
                   width:auto!important;
                   min-width:0!important;
-                  max-width:none!important;
+                  max-width:100%!important;
                   height:auto!important;
                   margin:0 .12em!important;
                   padding:0!important;
@@ -217,7 +218,7 @@ public class ArticleWebView extends SearchableWebView {
                   background:transparent!important;
                 }
                 html.ww-light body audio, html.ww-dark body audio {
-                  display:inline-block!important;
+                  display:block!important;
                   width:min(100%, 190px)!important;
                   min-width:0!important;
                   max-width:100%!important;
@@ -232,10 +233,10 @@ public class ArticleWebView extends SearchableWebView {
                 /* Wiktionary audio controls are playAudio links inside pronunciation tables. */
                 html.ww-light body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]),
                 html.ww-dark body table:has(audio, a[href*="playAudio"], a[onclick*="playAudio"], a[href$=".mp3" i], a[href$=".ogg" i], a[href$=".wav" i], a[href$=".spx" i]) {
-                  display:inline-table!important;
-                  width:auto!important;
+                  display:table!important;
+                  width:100%!important;
                   max-width:100%!important;
-                  table-layout:fixed!important;
+                  table-layout:auto!important;
                   border:0!important;
                   border-collapse:separate!important;
                   background:transparent!important;
@@ -359,11 +360,11 @@ public class ArticleWebView extends SearchableWebView {
               (document.head || root).appendChild(style);
 
               function normalizeAudioControls() {
-                var audioSelector = 'audio,a[href$=".mp3" i],a[href$=".wav" i],a[href$=".ogg" i],a[href$=".spx" i],.audio,.audio-link,.audio-button,.sound,.sound-link,.dsl-sound,button[aria-label*="audio" i],button[title*="audio" i]';
+                var audioSelector = 'audio,a[onclick*="playAudio"],a[href*="playAudio"],a[href$=".mp3" i],a[href$=".wav" i],a[href$=".ogg" i],a[href$=".spx" i],.audio,.audio-link,.audio-button,.sound,.sound-link,.dsl-sound,button[aria-label*="audio" i],button[title*="audio" i]';
                 document.querySelectorAll(audioSelector).forEach(function (el) {
                   var isNativeAudio = el.tagName === 'AUDIO';
-                  el.style.setProperty('display', isNativeAudio ? 'inline-block' : 'inline', 'important');
-                  el.style.setProperty('width', isNativeAudio ? 'min(100%, 240px)' : 'auto', 'important');
+                  el.style.setProperty('display', isNativeAudio ? 'block' : 'inline-flex', 'important');
+                  el.style.setProperty('width', isNativeAudio ? 'min(100%, 190px)' : 'auto', 'important');
                   el.style.setProperty('min-width', '0', 'important');
                   el.style.setProperty('max-width', '100%', 'important');
                   var audioLabel = el.closest('span.audio,span.audio-link,span.audio-button,span.sound,span.sound-link,span.dsl-sound');
@@ -373,21 +374,21 @@ public class ArticleWebView extends SearchableWebView {
                   }
                   if (audioLabel) {
                     audioLabel.style.setProperty('display', 'inline-block', 'important');
-                    audioLabel.style.setProperty('white-space', 'nowrap', 'important');
+                    audioLabel.style.setProperty('white-space', 'normal', 'important');
                     audioLabel.style.setProperty('word-break', 'keep-all', 'important');
                     audioLabel.style.setProperty('overflow-wrap', 'normal', 'important');
                     audioLabel.style.setProperty('width', 'auto', 'important');
                     audioLabel.style.setProperty('max-width', '100%', 'important');
-                    audioLabel.style.setProperty('overflow', 'hidden', 'important');
+                    audioLabel.style.setProperty('overflow', 'visible', 'important');
                     audioLabel.style.setProperty('vertical-align', 'middle', 'important');
                     audioLabel.style.setProperty('box-sizing', 'border-box', 'important');
                   }
                   var audioTable = el.closest('table');
                   if (audioTable && (el.tagName === 'AUDIO' || audioTable.querySelector('audio,a[href*="playAudio"], a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".ogg" i],a[href$=".wav" i],a[href$=".spx" i]'))) {
-                    audioTable.style.setProperty('display', 'inline-table', 'important');
-                    audioTable.style.setProperty('width', 'auto', 'important');
+                    audioTable.style.setProperty('display', 'table', 'important');
+                    audioTable.style.setProperty('width', '100%', 'important');
                     audioTable.style.setProperty('max-width', '100%', 'important');
-                    audioTable.style.setProperty('table-layout', 'fixed', 'important');
+                    audioTable.style.setProperty('table-layout', 'auto', 'important');
                     audioTable.style.setProperty('border', '0', 'important');
                     audioTable.style.setProperty('border-collapse', 'separate', 'important');
                     audioTable.style.setProperty('background', 'transparent', 'important');
@@ -397,15 +398,15 @@ public class ArticleWebView extends SearchableWebView {
                       cell.style.setProperty('padding', '0 .18em', 'important');
                       cell.style.setProperty('vertical-align', 'middle', 'important');
                       cell.style.setProperty('max-width', '100%', 'important');
-                      cell.style.setProperty('overflow', 'hidden', 'important');
-                      cell.style.setProperty('white-space', 'nowrap', 'important');
+                      cell.style.setProperty('overflow', 'visible', 'important');
+                      cell.style.setProperty('white-space', 'normal', 'important');
                     });
                   }
                   if (isNativeAudio) {
-                    el.style.setProperty('width', 'min(100%, 240px)', 'important');
+                    el.style.setProperty('width', 'min(100%, 190px)', 'important');
                     el.style.setProperty('min-width', '0', 'important');
                     el.style.setProperty('max-width', '100%', 'important');
-                    el.style.setProperty('height', '40px', 'important');
+                    el.style.setProperty('height', '36px', 'important');
                     el.style.setProperty('padding', '0', 'important');
                     el.style.setProperty('border', '0', 'important');
                     el.style.setProperty('background', 'transparent', 'important');
