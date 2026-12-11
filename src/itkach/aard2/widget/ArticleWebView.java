@@ -92,7 +92,6 @@ public class ArticleWebView extends SearchableWebView {
                 html.ww-light body *, html.ww-dark body * {
                   color:var(--ww-ink)!important;
                   background-color:transparent!important;
-                  background-image:none!important;
                   box-shadow:none!important;
                   text-shadow:none!important;
                   border-color:var(--ww-line)!important;
@@ -219,14 +218,15 @@ public class ArticleWebView extends SearchableWebView {
                 }
                 html.ww-light body audio, html.ww-dark body audio {
                   display:inline-block!important;
-                  width:min(100%, 240px)!important;
+                  width:min(100%, 190px)!important;
                   min-width:0!important;
                   max-width:100%!important;
-                  height:40px!important;
+                  height:36px!important;
                   padding:0!important;
-                  border:0!important;
-                  border-radius:0!important;
-                  background:transparent!important;
+                  border:1px solid var(--ww-line)!important;
+                  border-radius:9px!important;
+                  background:var(--ww-soft)!important;
+                  color-scheme:inherit!important;
                   vertical-align:middle!important;
                 }
                 /* Wiktionary audio controls are playAudio links inside pronunciation tables. */
@@ -235,7 +235,7 @@ public class ArticleWebView extends SearchableWebView {
                   display:inline-table!important;
                   width:auto!important;
                   max-width:100%!important;
-                  table-layout:auto!important;
+                  table-layout:fixed!important;
                   border:0!important;
                   border-collapse:separate!important;
                   background:transparent!important;
@@ -372,19 +372,22 @@ public class ArticleWebView extends SearchableWebView {
                     audioLabel = el.parentElement;
                   }
                   if (audioLabel) {
-                    audioLabel.style.setProperty('display', 'inline', 'important');
+                    audioLabel.style.setProperty('display', 'inline-block', 'important');
                     audioLabel.style.setProperty('white-space', 'nowrap', 'important');
                     audioLabel.style.setProperty('word-break', 'keep-all', 'important');
                     audioLabel.style.setProperty('overflow-wrap', 'normal', 'important');
                     audioLabel.style.setProperty('width', 'auto', 'important');
-                    audioLabel.style.setProperty('max-width', 'none', 'important');
+                    audioLabel.style.setProperty('max-width', '100%', 'important');
+                    audioLabel.style.setProperty('overflow', 'hidden', 'important');
+                    audioLabel.style.setProperty('vertical-align', 'middle', 'important');
+                    audioLabel.style.setProperty('box-sizing', 'border-box', 'important');
                   }
                   var audioTable = el.closest('table');
                   if (audioTable && (el.tagName === 'AUDIO' || audioTable.querySelector('audio,a[href*="playAudio"], a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".ogg" i],a[href$=".wav" i],a[href$=".spx" i]'))) {
                     audioTable.style.setProperty('display', 'inline-table', 'important');
                     audioTable.style.setProperty('width', 'auto', 'important');
                     audioTable.style.setProperty('max-width', '100%', 'important');
-                    audioTable.style.setProperty('table-layout', 'auto', 'important');
+                    audioTable.style.setProperty('table-layout', 'fixed', 'important');
                     audioTable.style.setProperty('border', '0', 'important');
                     audioTable.style.setProperty('border-collapse', 'separate', 'important');
                     audioTable.style.setProperty('background', 'transparent', 'important');
@@ -393,6 +396,9 @@ public class ArticleWebView extends SearchableWebView {
                       cell.style.setProperty('background', 'transparent', 'important');
                       cell.style.setProperty('padding', '0 .18em', 'important');
                       cell.style.setProperty('vertical-align', 'middle', 'important');
+                      cell.style.setProperty('max-width', '100%', 'important');
+                      cell.style.setProperty('overflow', 'hidden', 'important');
+                      cell.style.setProperty('white-space', 'nowrap', 'important');
                     });
                   }
                   if (isNativeAudio) {
