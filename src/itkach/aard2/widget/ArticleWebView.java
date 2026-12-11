@@ -374,6 +374,48 @@ public class ArticleWebView extends SearchableWebView {
               `;
               (document.head || root).appendChild(style);
 
+              // Wiktionary audio templates may emit an empty playAudio anchor whose
+              // only visible neighbour is the separate "(file)" link. Give the actual
+              // playback anchor its own visible control without changing its handler.
+              function styleWordWiseAudioLinks() {
+                var selectors = 'a[href*="playAudio"],a[onclick*="playAudio"]';
+                document.querySelectorAll(selectors).forEach(function (anchor) {
+                  if (anchor.getAttribute('data-ww-audio-control') === '1') return;
+                  anchor.setAttribute('data-ww-audio-control', '1');
+                  anchor.textContent = '';
+                  var icon = document.createElement('span');
+                  icon.textContent = '▶';
+                  icon.setAttribute('aria-hidden', 'true');
+                  icon.style.setProperty('display', 'inline-block', 'important');
+                  icon.style.setProperty('color', 'var(--ww-accent)', 'important');
+                  icon.style.setProperty('font-size', '.78em', 'important');
+                  icon.style.setProperty('line-height', '1', 'important');
+                  anchor.appendChild(icon);
+                  anchor.style.setProperty('display', 'inline-flex', 'important');
+                  anchor.style.setProperty('align-items', 'center', 'important');
+                  anchor.style.setProperty('justify-content', 'center', 'important');
+                  anchor.style.setProperty('box-sizing', 'border-box', 'important');
+                  anchor.style.setProperty('width', '1.8em', 'important');
+                  anchor.style.setProperty('min-width', '1.8em', 'important');
+                  anchor.style.setProperty('height', '1.8em', 'important');
+                  anchor.style.setProperty('margin', '0 .25em', 'important');
+                  anchor.style.setProperty('padding', '0', 'important');
+                  anchor.style.setProperty('border', '1px solid var(--ww-line)', 'important');
+                  anchor.style.setProperty('border-radius', '50%', 'important');
+                  anchor.style.setProperty('background', 'var(--ww-soft)', 'important');
+                  anchor.style.setProperty('text-decoration', 'none', 'important');
+                  anchor.style.setProperty('vertical-align', 'middle', 'important');
+                  anchor.style.setProperty('white-space', 'nowrap', 'important');
+                  anchor.setAttribute('aria-label', 'Play pronunciation audio');
+                  anchor.setAttribute('title', 'Play audio');
+                });
+              }
+              styleWordWiseAudioLinks();
+              if (document.body && !window.__wwAudioObserver) {
+                window.__wwAudioObserver = new MutationObserver(styleWordWiseAudioLinks);
+                window.__wwAudioObserver.observe(document.body, {childList:true, subtree:true});
+              }
+
               function normalizeAudioControls() {
                 var audioSelector = 'audio,a[href*="playAudio"], a[onclick*="playAudio"],a[href$=".mp3" i],a[href$=".wav" i],a[href$=".ogg" i],a[href$=".spx" i],.audio,.audio-link,.audio-button,.sound,.sound-link,.dsl-sound,button[aria-label*="audio" i],button[title*="audio" i]';
                 document.querySelectorAll(audioSelector).forEach(function (el) {
@@ -533,6 +575,7 @@ public class ArticleWebView extends SearchableWebView {
     private final Timer timer;
     private final TimerTask applyStylePref;
     private final DictAudioPlayer audioPlayer = new DictAudioPlayer();
+    private boolean destroyed;
 
     private boolean forceLoadRemoteContent;
 
@@ -869,9 +912,20 @@ public class ArticleWebView extends SearchableWebView {
 
     @Override
     public void destroy() {
-        super.destroy();
+        if (destroyed) {
+            return;
+        }
+        destroyed = true;
+        // WebView must be detached before destroy(); fragments can otherwise leave it
+        // attached during the back-stack transition on some Android WebView versions.
+        stopLoading();
+        android.view.ViewParent parent = getParent();
+        if (parent instanceof android.view.ViewGroup) {
+            ((android.view.ViewGroup) parent).removeView(this);
+        }
         timer.cancel();
         audioPlayer.release();
+        super.destroy();
     }
 
     public class WebViewClient extends WebViewClientCompat {
